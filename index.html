@@ -1,213 +1,56 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tim Bomboir | Saskatoon Realtor</title>
-  <link rel="stylesheet" href="styles.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tim Bomboir — Real Estate Agent</title>
+<meta name="description" content="Tim Bomboir is a real estate agent helping home buyers and sellers. Get a free home valuation.">
+<style>
+  *{box-sizing:border-box;margin:0}
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#111;line-height:1.6;background:#fff}
+  .wrap{max-width:720px;margin:0 auto;padding:0 24px}
+  header{padding:24px 0}
+  header strong{font-size:1.1rem}
+  .hero{padding:72px 0 56px}
+  h1{font-size:clamp(2rem,6vw,3.25rem);line-height:1.15;margin-bottom:16px}
+  .hero p{font-size:1.15rem;color:#444;margin-bottom:28px}
+  .btn{display:inline-block;background:#111;color:#fff;text-decoration:none;padding:14px 28px;border-radius:8px;font-weight:600;border:0;font-size:1rem;cursor:pointer}
+  .btn:hover{background:#333}
+  section{padding:40px 0;border-top:1px solid #eee}
+  h2{font-size:1.5rem;margin-bottom:12px}
+  ul{padding-left:20px;color:#444}
+  form{display:grid;gap:12px;margin-top:16px}
+  input{padding:12px;border:1px solid #ccc;border-radius:8px;font-size:1rem;font-family:inherit}
+  footer{padding:32px 0;color:#777;font-size:.9rem}
+</style>
 </head>
 <body>
-
-  <!-- HEADER -->
-  <header class="header">
-    <div class="container header-inner">
-      <div class="logo">
-        <img src="images/tim-logo.png" alt="Tim Bomboir | Boyes Group Realty" class="logo-img">
-      </div>
-      <nav class="nav">
-        <a href="#about">ABOUT</a>
-        <a href="#faq">FAQ</a>
-        <a href="#blog">BLOG</a>
-        <a href="#contact">CONTACT</a>
-        <a href="#work-with-me" class="nav-cta">WORK WITH ME ▸</a>
-      </nav>
-      <button class="mobile-menu-btn" aria-label="Toggle menu">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </header>
-
-  <!-- HERO -->
-  <section class="hero">
-    <div class="container hero-inner">
-      <div class="hero-text">
-        <h1><em>Real Estate</em> Shouldn't Feel Like a Guessing Game.</h1>
-        <p>Whether you're buying your first home or selling one you've built memories in, you deserve straight answers, not a sales pitch.</p>
-        <p>I spent 30 years as a teacher. Then I became a Saskatoon realtor. The way I see it, my job is still the same: break it down, explain what matters, and help you make a decision you feel good about.</p>
-        <a href="#contact" class="btn btn-primary">Get in Touch ▸</a>
-      </div>
-      <div class="hero-image">
-        <img src="images/tim-hero.jpeg" alt="Tim Bomboir - Saskatoon Realtor">
-      </div>
-    </div>
+<div class="wrap">
+  <header><strong>Tim Bomboir</strong></header>
+  <div class="hero">
+    <h1>Find out what your home is worth.</h1>
+    <p>I'm Tim Bomboir, a real estate agent helping buyers and sellers make confident moves. Get a free, no-obligation home valuation.</p>
+    <a class="btn" href="#valuation">Get my free valuation</a>
+  </div>
+  <section>
+    <h2>Working with me</h2>
+    <ul>
+      <li>Honest pricing based on real local sales</li>
+      <li>Clear communication from first call to closing</li>
+      <li>Support for both buyers and sellers</li>
+    </ul>
   </section>
-
-  <!-- WHERE ARE YOU NOW -->
-  <section class="where-are-you">
-    <div class="container">
-      <h2 class="section-label">Where Are You Now?</h2>
-      <div class="cards-row">
-        <div class="card">
-          <div class="card-check">✓</div>
-          <h3>Buying a Home</h3>
-          <p>Buying a home has a lot of moving parts. Neighbourhoods, budgets, timelines, inspections. It can feel overwhelming fast.</p>
-          <p>I'll walk you through every step, from your first look at listings all the way to possession day. No pressure, no rush.</p>
-          <a href="#" class="card-link">I'm looking to buy →</a>
-        </div>
-        <div class="card">
-          <div class="card-check">✓</div>
-          <h3>Selling Your Home</h3>
-          <p>Most sellers don't know which improvements actually add value and which ones just cost money. I do.</p>
-          <p>Using my Teacher's Grade system, I evaluate your property and give you a clear, honest picture of where you stand and what to do about it.</p>
-          <a href="#" class="card-link">I want to sell →</a>
-        </div>
-      </div>
-    </div>
+  <section id="valuation">
+    <h2>Free home valuation</h2>
+    <p>Tell me about your home and I'll get back to you with a market-based estimate.</p>
+    <form action="mailto:tim@timbomboir.ca" method="post" enctype="text/plain">
+      <input name="name" placeholder="Your name" required>
+      <input name="email" type="email" placeholder="Email" required>
+      <input name="address" placeholder="Home address" required>
+      <button class="btn" type="submit">Request my valuation</button>
+    </form>
   </section>
-
-  <!-- THE PROPERTY REPORT -->
-  <section class="property-report" id="about">
-    <div class="container">
-      <h2 class="section-label">The Property Report</h2>
-      <div class="report-card">
-        <div class="report-check">✓</div>
-        <blockquote>
-          <p>I developed this because I kept seeing the same problem: sellers guessing at what to fix, buyers guessing at what they're getting.</p>
-          <p>Nobody wins when everyone's guessing. The Property Report Card evaluates a home and neighbourhood.</p>
-          <p>The result is a clear, honest picture of what a property is actually worth and why. No fluff, no jargon.</p>
-          <p><em>It's the same thing I'd want if I were in your position.</em></p>
-        </blockquote>
-      </div>
-    </div>
-  </section>
-
-  <!-- TESTIMONIALS -->
-  <section class="testimonials">
-    <div class="container">
-      <h2 class="section-label">Real Saskatoon Results</h2>
-      <div class="testimonials-grid">
-        <div class="testimonial">
-          <div class="quote-mark">"</div>
-          <p>Tim has been a delight to work with. He comes prepared and works hard. We appreciated his patience and friendliness as we discussed options.</p>
-          <span class="testimonial-author">— Scott G.</span>
-        </div>
-        <div class="testimonial">
-          <div class="quote-mark">"</div>
-          <p>Tim was a great guy to have in your corner. Understands the ins and outs and is very knowledgeable realtor and one I would happily choose again.</p>
-          <span class="testimonial-author">— Jordan C.</span>
-        </div>
-        <div class="testimonial">
-          <div class="quote-mark">"</div>
-          <p>Thanks so much Tim! We couldn't have imagined anyone else help us find our first home!! We appreciate you so much.</p>
-          <span class="testimonial-author">— Zailee B.</span>
-        </div>
-        <div class="testimonial">
-          <div class="quote-mark">"</div>
-          <p>Thank you so much for the assistance you rendered to my family in buying a house. My kids can't stop talking about the house, they love it. We are most grateful.</p>
-          <span class="testimonial-author">— Anne M.</span>
-        </div>
-        <div class="testimonial">
-          <div class="quote-mark">"</div>
-          <p>Thank you Tim, you are an awesome realtor and more importantly an awesome person. Thanks for finding this house for us. We are so happy with it.</p>
-          <span class="testimonial-author">— Francisco R.</span>
-        </div>
-        <div class="testimonial">
-          <div class="quote-mark">"</div>
-          <p>Tim helped us find our first dream home. He was patient, knowledgeable & thorough throughout the entire process and went above and beyond to help us find the perfect home. He was always quick to respond to our many questions & made this stressful process truly enjoyable!</p>
-          <span class="testimonial-author">— Megan L.</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- BIO / FROM EDUCATOR TO REALTOR -->
-  <section class="bio-section">
-    <div class="container bio-inner">
-      <div class="bio-image">
-        <img src="images/tim-sold.png" alt="Tim Bomboir with Sold sign">
-      </div>
-      <div class="bio-text">
-        <h3>From Educator to Realtor® to Sold</h3>
-        <p>As a former teacher, administrator, and technology coordinator, I break down the home selling process into simple, actionable steps. No jargon, no pressure — just a clear plan to maximize your profit.</p>
-        <p><strong>Helping Saskatoon families maximize their home value.</strong></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section class="faq-section" id="faq">
-    <div class="container">
-      <h2 class="section-label">Frequently Asked Questions</h2>
-      <div class="faq-list">
-        <div class="faq-item">
-          <button class="faq-question">Do I have to use you as my agent?</button>
-          <div class="faq-answer">
-            <p>Absolutely not. This assessment gives you valuable information regardless of who you choose to work with.</p>
-          </div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question">What if I'm not ready to sell yet?</button>
-          <div class="faq-answer">
-            <p>Perfect! Knowing your home's potential value helps you plan improvements over time and make better financial decisions.</p>
-          </div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question">Is this really free?</button>
-          <div class="faq-answer">
-            <p>Yes, completely free. No hidden costs, no obligation. I believe educated homeowners make better decisions.</p>
-          </div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question">How long does this take?</button>
-          <div class="faq-answer">
-            <p>15-minute phone call + 30-45 minute walkthrough. Your time is valuable — I keep it efficient.</p>
-          </div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question">Will you share my information?</button>
-          <div class="faq-answer">
-            <p>Never. Your privacy is completely protected — I don't share or sell any personal details.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA BANNER -->
-  <section class="cta-banner">
-    <div class="container">
-      <h2>SELLING SEASON STARTS NOW — GET AHEAD OF THE COMPETITION</h2>
-      <a href="#contact" class="btn btn-primary">Get My Free Assessment ▸</a>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer class="footer" id="contact">
-    <div class="container footer-inner">
-      <div class="footer-col footer-brand">
-        <div class="logo">
-          <img src="images/tim-logo.png" alt="Tim Bomboir | Boyes Group Realty" class="logo-img">
-        </div>
-        <p class="footer-brokerage">Boyes Group Realty</p>
-        <p>714 Duchess Street<br>Saskatoon, SK<br>S7K 0R1</p>
-      </div>
-      <div class="footer-col footer-contact">
-        <p>📞 306-621-9930</p>
-        <p>✉ tim@timbomboir.ca</p>
-      </div>
-      <div class="footer-col footer-quote">
-        <p><em>"Knowledge is power — especially when it comes to your home's value."</em></p>
-        <p><strong>— Tim Bomboir</strong></p>
-      </div>
-    </div>
-    <div class="container footer-bottom">
-      <p>© 2025 Tim Bomboir | Bus. Choice | Realtor in Chrome</p>
-    </div>
-  </footer>
-
-  <script src="script.js"></script>
+  <footer>© Tim Bomboir</footer>
+</div>
 </body>
 </html>

@@ -17,10 +17,8 @@
   .logo{font-weight:800;font-size:24px;letter-spacing:-.04em;color:#fff;text-decoration:none}
   .pill{display:inline-block;font:700 16px/24px Montserrat,sans-serif;border-radius:100px;padding:6px 16px;background:#fff;color:var(--blue);text-decoration:none;border:0;cursor:pointer;transition:background-color .2s,color .2s,transform .2s}
   .pill:hover{background:var(--navy);color:#fff}
-  .hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;padding:120px 24px 160px;background:radial-gradient(ellipse at 50% 0%,#1d2f8f 0%,#0a1250 45%,#02030f 100%);overflow:hidden}
-  .hero::before{content:"";position:absolute;width:70vw;height:70vw;max-width:900px;max-height:900px;border-radius:50%;background:radial-gradient(circle,rgba(47,91,234,.35),transparent 65%);top:-20%;right:-15%;animation:float 12s ease-in-out infinite alternate}
-  @keyframes float{to{transform:translate3d(-8%,10%,0) scale(1.15)}}
-  h1{position:relative;font-weight:800;font-size:clamp(40px,8vw,88px);line-height:1.12;letter-spacing:-.03em;max-width:1000px;margin-bottom:28px}
+  .hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;padding:120px 24px 160px;background:linear-gradient(rgba(2,3,15,.5),rgba(2,3,15,.55)),url(images/hero.jpg) center 60%/cover no-repeat #02030f;overflow:hidden}
+    h1{position:relative;font-weight:800;font-size:clamp(40px,8vw,88px);line-height:1.12;letter-spacing:-.03em;max-width:1000px;margin-bottom:28px}
   .hero p{position:relative;font-weight:700;font-size:clamp(16px,1.8vw,20px);max-width:620px;margin-bottom:36px;color:rgba(255,255,255,.92)}
   .cta{position:relative;font-size:16px;padding:20px 40px;font-weight:700}
   .sheet{position:relative;z-index:2;background:var(--paper);border-radius:40px 40px 0 0;margin-top:-56px;padding:96px 0 0}
@@ -43,7 +41,7 @@
   .fade{opacity:0;transform:translateY(32px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
   .fade.in{opacity:1;transform:none}
   @media (max-width:800px){.cards{grid-template-columns:1fr}.wrap{padding:0 20px}header{padding:12px 20px}.sheet,.contact{border-radius:28px 28px 0 0}}
-  @media (prefers-reduced-motion:reduce){.fade{opacity:1;transform:none;transition:none}.hero::before{animation:none}html{scroll-behavior:auto}}
+  @media (prefers-reduced-motion:reduce){.fade{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>

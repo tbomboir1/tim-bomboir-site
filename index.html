@@ -13,11 +13,13 @@
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{font-family:Montserrat,system-ui,sans-serif;font-weight:500;font-size:16px;line-height:1.5;color:rgba(0,0,0,.8);background:#000;-webkit-font-smoothing:antialiased}
-  header{position:fixed;inset:0 0 auto 0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px 32px;background:rgba(2,3,15,.78);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+  header{position:fixed;inset:0 0 auto 0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:12px 32px;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,0,0,.06)}
   .logo{font-weight:800;font-size:24px;letter-spacing:-.04em;color:#fff;text-decoration:none}
   .logo img{display:block;height:44px;width:auto}
   .pill{display:inline-block;font:700 16px/24px Montserrat,sans-serif;border-radius:100px;padding:6px 16px;background:#fff;color:var(--blue);text-decoration:none;border:0;cursor:pointer;transition:background-color .2s,color .2s,transform .2s}
   .pill:hover{background:var(--navy);color:#fff}
+  header .pill{background:var(--navy);color:#fff}
+  header .pill:hover{background:var(--accent)}
   .hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;padding:120px 24px 160px;background:#02030f;overflow:hidden}
   .slide{position:absolute;inset:0;background:linear-gradient(rgba(2,3,15,.5),rgba(2,3,15,.55)),var(--img) center 45%/cover no-repeat;opacity:0;animation:xfade 12s ease-in-out infinite}
   .slide:nth-child(2){animation-delay:6s}

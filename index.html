@@ -43,7 +43,7 @@
   footer{background:var(--navy);color:rgba(255,255,255,.6);padding:0 32px 32px;font-size:14px}
   .fade{opacity:0;transform:translateY(32px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
   .fade.in{opacity:1;transform:none}
-  @media (max-width:800px){.cards{grid-template-columns:1fr}.wrap{padding:0 20px}header{padding:12px 20px}.sheet,.contact{border-radius:28px 28px 0 0}}
+  @media (max-width:800px){.slide{background:linear-gradient(rgba(2,3,15,.5),rgba(2,3,15,.55)),var(--img-m) center/cover no-repeat}.cards{grid-template-columns:1fr}.wrap{padding:0 20px}header{padding:12px 20px}.sheet,.contact{border-radius:28px 28px 0 0}}
   @media (prefers-reduced-motion:reduce){.slide{animation:none}.slide:first-child{opacity:1}.fade{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -54,8 +54,8 @@
 </header>
 
 <div class="hero" id="top">
-  <div class="slide" style="--img:url(images/hero.jpg)"></div>
-  <div class="slide" style="--img:url(images/hero-2.jpg)"></div>
+  <div class="slide" style="--img:url(images/hero.jpg);--img-m:url(images/hero-mobile.jpg)"></div>
+  <div class="slide" style="--img:url(images/hero-2.jpg);--img-m:url(images/hero-2-mobile.jpg)"></div>
   <h1 class="fade">Find out what your home is worth.</h1>
   <p class="fade">I'm Tim Bomboir, a real estate agent helping buyers and sellers make confident moves. Get a free, no-obligation home valuation.</p>
   <a class="pill cta fade" href="#valuation">Get my free valuation</a>

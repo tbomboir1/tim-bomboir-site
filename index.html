@@ -17,7 +17,10 @@
   .logo{font-weight:800;font-size:24px;letter-spacing:-.04em;color:#fff;text-decoration:none}
   .pill{display:inline-block;font:700 16px/24px Montserrat,sans-serif;border-radius:100px;padding:6px 16px;background:#fff;color:var(--blue);text-decoration:none;border:0;cursor:pointer;transition:background-color .2s,color .2s,transform .2s}
   .pill:hover{background:var(--navy);color:#fff}
-  .hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;padding:120px 24px 160px;background:linear-gradient(rgba(2,3,15,.5),rgba(2,3,15,.55)),url(images/hero.jpg) center 60%/cover no-repeat #02030f;overflow:hidden}
+  .hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;padding:120px 24px 160px;background:#02030f;overflow:hidden}
+  .slide{position:absolute;inset:0;background:linear-gradient(rgba(2,3,15,.5),rgba(2,3,15,.55)),var(--img) center 45%/cover no-repeat;opacity:0;animation:xfade 12s ease-in-out infinite}
+  .slide:nth-child(2){animation-delay:6s}
+  @keyframes xfade{0%{opacity:0}8%,50%{opacity:1}58%,100%{opacity:0}}
     h1{position:relative;font-weight:800;font-size:clamp(40px,8vw,88px);line-height:1.12;letter-spacing:-.03em;max-width:1000px;margin-bottom:28px}
   .hero p{position:relative;font-weight:700;font-size:clamp(16px,1.8vw,20px);max-width:620px;margin-bottom:36px;color:rgba(255,255,255,.92)}
   .cta{position:relative;font-size:16px;padding:20px 40px;font-weight:700}
@@ -41,7 +44,7 @@
   .fade{opacity:0;transform:translateY(32px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
   .fade.in{opacity:1;transform:none}
   @media (max-width:800px){.cards{grid-template-columns:1fr}.wrap{padding:0 20px}header{padding:12px 20px}.sheet,.contact{border-radius:28px 28px 0 0}}
-  @media (prefers-reduced-motion:reduce){.fade{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+  @media (prefers-reduced-motion:reduce){.slide{animation:none}.slide:first-child{opacity:1}.fade{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -51,6 +54,8 @@
 </header>
 
 <div class="hero" id="top">
+  <div class="slide" style="--img:url(images/hero.jpg)"></div>
+  <div class="slide" style="--img:url(images/hero-2.jpg)"></div>
   <h1 class="fade">Find out what your home is worth.</h1>
   <p class="fade">I'm Tim Bomboir, a real estate agent helping buyers and sellers make confident moves. Get a free, no-obligation home valuation.</p>
   <a class="pill cta fade" href="#valuation">Get my free valuation</a>

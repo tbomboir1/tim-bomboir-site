@@ -15,6 +15,7 @@
   body{font-family:Montserrat,system-ui,sans-serif;font-weight:500;font-size:16px;line-height:1.5;color:rgba(0,0,0,.8);background:#000;-webkit-font-smoothing:antialiased}
   header{position:fixed;inset:0 0 auto 0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px 32px;background:rgba(2,3,15,.78);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
   .logo{font-weight:800;font-size:24px;letter-spacing:-.04em;color:#fff;text-decoration:none}
+  .logo img{display:block;height:44px;width:auto}
   .pill{display:inline-block;font:700 16px/24px Montserrat,sans-serif;border-radius:100px;padding:6px 16px;background:#fff;color:var(--blue);text-decoration:none;border:0;cursor:pointer;transition:background-color .2s,color .2s,transform .2s}
   .pill:hover{background:var(--navy);color:#fff}
   .hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;padding:120px 24px 160px;background:#02030f;overflow:hidden}
@@ -43,13 +44,13 @@
   footer{background:var(--navy);color:rgba(255,255,255,.6);padding:0 32px 32px;font-size:14px}
   .fade{opacity:0;transform:translateY(32px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
   .fade.in{opacity:1;transform:none}
-  @media (max-width:800px){.slide{background:linear-gradient(rgba(2,3,15,.5),rgba(2,3,15,.55)),var(--img-m) center/cover no-repeat}.cards{grid-template-columns:1fr}.wrap{padding:0 20px}header{padding:12px 20px}.sheet,.contact{border-radius:28px 28px 0 0}}
+  @media (max-width:800px){.slide{background:linear-gradient(rgba(2,3,15,.5),rgba(2,3,15,.55)),var(--img-m) center/cover no-repeat}.cards{grid-template-columns:1fr}.wrap{padding:0 20px}header{padding:12px 20px}.logo img{height:36px}.sheet,.contact{border-radius:28px 28px 0 0}}
   @media (prefers-reduced-motion:reduce){.slide{animation:none}.slide:first-child{opacity:1}.fade{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <header>
-  <a class="logo" href="#top">Tim Bomboir.</a>
+  <a class="logo" href="#top" aria-label="Tim Bomboir, REALTOR — Boyes Group Realty Inc."><img src="images/logo.png" alt="Tim Bomboir, REALTOR — Boyes Group Realty Inc." width="922" height="199"></a>
   <a class="pill" href="#valuation">Valuation</a>
 </header>
 

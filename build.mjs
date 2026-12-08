@@ -25,7 +25,7 @@ const services = [
 const promises = [
   ['You can leave if it isn’t working.', 'If you’re not happy with how we’re handling your sale, tell us, and we’ll release you from the listing. No penalty and no hard feelings. We’d rather earn your business every week than hold you to a contract.'],
   ['You’ll hear from us every Friday.', 'Every Friday by 5 pm you’ll get an update: showings, what buyers said, and what we think it means. Even on quiet weeks. Especially on quiet weeks.'],
-  ['An honest price, backed by data.', 'We won’t give you a high number just to get your listing. We’ll show you the same sales we’re looking at and explain how we got to the price. If the market tells us something different once we’re listed, you’ll hear it from us first.'],
+  ['An honest price, backed by data.', 'We won’t give you a high number just to get your listing. We’ll show you the same sales we’re looking at and explain how we got to the price. If the market tells us something different once we’re listed, you’ll hear it from us first, with the numbers to back it up.'],
 ];
 
 // [title, description, houses, condos]

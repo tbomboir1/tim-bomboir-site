@@ -13,13 +13,13 @@ const cta = (cls = 'pill solid big', label = 'Get the Open Book Plan') => `<a cl
 /* ---------- content ---------- */
 const services = [
   ['A pricing plan you’ll understand.', 'A full market analysis plus a one-page summary we go through at your kitchen table. You’ll see why the price is what it is, not just the number.', 'Price'],
-  ['A staging consultation.', 'A professional stager walks through your home: what to fix, what to leave alone, what to pack away. Your prep money goes where buyers notice it.', 'Price, less stress'],
-  ['Professional photos, video, drone and floor plans.', 'Buyers usually see your home online first, so it needs to look its best there.', 'Price, time'],
+  ['A prep walkthrough.', 'We go room by room with you before photos, with a short list of what to do. Your prep effort goes where buyers notice it.', 'Price, less stress'],
+  ['Professional photos, video, drone (where applicable) and floor plans.', 'Buyers often see your home online first, so it needs to look its best there.', 'Price, time'],
   ['Your home’s own web page.', 'Every photo, the video, the floor plan and the neighbourhood in one link that’s easy to share.', 'Time'],
-  ['The launch.', 'MLS® and REALTOR.ca, Facebook ads aimed at Saskatoon buyers, Boyes Group’s own channels and an email to our personal network.', 'Time'],
-  ['The Friday update.', 'Every week: showings, buyer feedback and what it means, in plain language.', 'Less stress'],
+  ['The launch.', 'MLS® and REALTOR.ca, paid Facebook ads aimed at Saskatoon buyers, Boyes Group’s own channels and an email to our personal network.', 'Time'],
+  ['The Friday update.', 'Every week: showings, buyer feedback and what it means for us, in plain language.', 'Less stress'],
   ['Every offer explained line by line.', 'Conditions, deposits and dates. You’ll understand it before you sign it.', 'Price, less stress'],
-  ['Conditions through to closing.', 'We coordinate with the inspector, the appraiser and both lawyers for you.', 'Less stress'],
+  ['Conditions through to closing.', 'We coordinate with the inspector, appraiser and both lawyers.', 'Less stress'],
 ];
 
 const promises = [
@@ -30,12 +30,10 @@ const promises = [
 
 // [title, description, houses, condos]
 const bonuses = [
-  ['Pre-listing home inspection.', 'We find issues early, while you can still choose: fix it, price for it, or disclose it.', 'Included', 'Not included'],
-  ['Staging consultation.', 'A professional stager shows you what to fix, what to leave alone and what to pack away.', 'Included', 'Photo-ready walkthrough with us'],
   ['“What Happens Next” binder.', 'A printed guide to your whole sale, from listing day to handing over the keys.', 'Included', 'Included'],
-  ['Buy-and-sell timing plan.', 'Buying too? We line up both possession dates. No double mortgage, no weeks in a hotel.', 'Included', 'School-year sale timeline'],
   ['Saskatoon moving-day checklist.', 'SaskPower, SaskEnergy, City water, mail and address changes, in order.', 'Included', 'Included'],
-  ['Condo documents on day one.', 'Bylaws, financials and reserve fund details ordered when we list, so conditions move quickly.', 'If it’s a condo', 'Included'],
+  ['Buy-and-sell timing plan.', 'Buying too? We line up both possession dates. No double mortgage, no weeks in a hotel.', 'Included', 'School-year sale timeline'],
+  ['Schedule C condo documents, paid by us.', 'Schedule C documents are required for every condo sale in Saskatchewan. We order them and cover the cost. Your buyer gets them once an offer is accepted.', 'If it’s a condo', 'Included'],
 ];
 
 const quotes = [
@@ -57,16 +55,16 @@ const meansOut = PROM ? means : means.map(([t, b]) => t === 'Nothing behind clos
 const steps = [
   ['Read the plan.', 'Get the Open Book Plan by email and skim it. Write down your questions.'],
   ['Sit down at your kitchen table.', 'We go through your price with the sales behind it, the plan, the promises and our fee, with the math shown. You don’t decide that day unless you want to.'],
-  ['Get ready and launch.', 'Inspection, stager, photos, video and your home’s own page, then the launch on MLS®, REALTOR.ca and Facebook.'],
+  ['Get ready and launch.', 'Prep walkthrough, photos, video and your home’s own page, then the launch on MLS®, REALTOR.ca and Facebook.'],
   ['Fridays, offers and closing.', 'An update every Friday, every offer explained line by line, and we coordinate everything through to possession day.'],
 ];
 const stepsOut = PROM ? steps : steps.map(([t, b]) => t === 'Sit down at your kitchen table.' ? [t, 'We go through your price with the sales behind it, the plan and our fee, with the math shown. You don’t decide that day unless you want to.'] : [t, b]);
 
 const faqAll = [
-  ['What does it cost?', 'One fee for every home, tiered so the rate drops as the price goes up. Half goes to the agent who brings the buyer. Our half pays for everything in the plan, including the inspection and the stager, plus the brokerage and our time to closing. We’ll show you the exact numbers for your home at the kitchen table, with the math written out.'],
+  ['What does it cost?', 'One fee for every home, tiered so the rate drops as the price goes up. Half goes to the agent who brings the buyer. Our half pays for everything in the plan, plus the brokerage and our time to closing. We’ll show you the exact numbers for your home at the kitchen table, with the math written out.'],
   ['Do I have to decide at the first meeting?', 'No. Take the plan home, read it over, and call either of us with questions. You need to understand it before you decide anything.'],
   ['What if I’m not happy once we’re listed?', 'Tell us, and we’ll release you from the listing. No penalty and no hard feelings. It’s the first of our three promises.', 'promises'],
-  ['What if the pre-listing inspection finds something?', 'That’s the point of doing it early. You get to choose: fix it, price for it, or disclose it, before a buyer’s inspector finds it in the middle of a deal. We’ll talk through what disclosure means before the inspection is booked.'],
+  ['Should I get a pre-listing inspection?', 'It’s optional, and available on request. It finds issues early, while you can still choose: fix it, price for it, or disclose it. Once a material problem is known, it belongs on the Property Condition Statement, so we’ll talk that through before you decide.'],
   ['I’m buying too. How do the dates work?', 'We map out both sides together: when to list, when to start looking, and how possession dates can line up. Financing questions like bridge loans go to your lender; we’ll make sure the dates make sense.'],
   ['We’re selling our child’s condo from out of town. Can you handle it?', 'Yes. Showings are planned around your student’s schedule, paperwork is signed electronically, and you get the Friday update. You won’t need to make the drive.'],
   ['We’re a year away. Is it too early to talk?', 'Not at all. Many families start with the plan and a price conversation a year out. No pitch, just the plan.'],
@@ -168,9 +166,10 @@ const html = `<!DOCTYPE html>
 ${services.map(([t, b, tag], i) => `      <article class="card fade"><span class="num">0${i + 1}</span><h3>${t}</h3><p>${b}</p><span class="tag">${tag}</span></article>`).join('\n')}
     </div>
     <div class="callouts">
-      <div class="callout fade"><strong>Selling an apartment condo?</strong>The staging consultation becomes a photo-ready walkthrough with us, room by room, before the photographer arrives.</div>
+      <div class="callout fade"><strong>Selling an apartment condo?</strong>We order your Schedule C documents and cover the cost.</div>
       <div class="callout fade"><strong>Selling from out of town?</strong>Showings planned around your student’s schedule, e-signatures so you never make the drive, and a listing timed to the end of the school year.</div>
     </div>
+    <p class="addons fade">Also available on request: a pre-listing inspection and a professional staging consultation.</p>
     <div class="after fade">${cta()}</div>
   </div>
 </section>
@@ -212,7 +211,7 @@ ${promises.map(([t, b], i) => `      <article class="card fade"><span class="num
 <section class="panel" id="bonuses" aria-labelledby="bon-h">
   <div class="wrap">
     <h2 id="bon-h" class="fade">Included at no cost to you.</h2>
-    <p class="lead fade">We pay for these before your home is even listed, because they lead to a better price with fewer surprises.</p>
+    <p class="lead fade">Included with your listing, to help you plan your sale with fewer surprises.</p>
     <table class="btable fade">
       <caption class="hp">Open Book Bonuses for houses and apartment condos</caption>
       <thead><tr><th scope="col">Bonus</th><th scope="col">Houses</th><th scope="col">Apartment condos</th></tr></thead>
@@ -225,7 +224,7 @@ ${[['Houses', 2], ['Apartment condos', 3]].map(([name, idx]) => `      <article 
 ${bonuses.map((r) => `        <li><strong>${r[0]}</strong>${r[1]}<span>${r[idx]}</span></li>`).join('\n')}
       </ul></article>`).join('\n')}
     </div>
-    <p class="fine fade" style="margin-top:24px">Houses means detached and attached homes, including townhouses and duplexes. Condo documents may carry a fee from the management company; we’ll tell you before we order.</p>
+    <p class="fine fade" style="margin-top:24px">Houses means detached and attached homes, including townhouses and duplexes.</p>
     <div class="after fade">${cta()}</div>
   </div>
 </section>

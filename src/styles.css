@@ -167,3 +167,4 @@ footer.site p+p{margin-top:6px}
 }
 @media (prefers-reduced-motion:reduce){.fade{opacity:1;transform:none;transition:none}.slide{animation:none}.slide:first-child{opacity:1}html{scroll-behavior:auto}.sticky{transition:none}.card{transition:none}}
 @media (max-width:480px){.logo img{height:30px}.head-btn{font-size:13px;line-height:1.2;padding:8px 14px;max-width:150px}header{gap:12px}}
+.addons{margin-top:28px;font-weight:700;color:var(--navy)}

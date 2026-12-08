@@ -32,7 +32,7 @@ const promises = [
 const bonuses = [
   ['“What Happens Next” binder.', 'A printed guide to your whole sale, from listing day to handing over the keys.', 'Included', 'Included'],
   ['Saskatoon moving-day checklist.', 'SaskPower, SaskEnergy, City water, mail and address changes, in order.', 'Included', 'Included'],
-  ['Buy-and-sell timing plan.', 'Buying too? We line up both possession dates. No double mortgage, no weeks in a hotel.', 'Included', 'Included'],
+  ['Buy-and-sell timing plan.', 'Buying too? We map out both sides together. The goal is no double mortgage and no weeks in a hotel.', 'Included', 'Included'],
   ['Schedule C condo documents, paid by us.', 'Schedule C documents are required for every condo sale in Saskatchewan. We order them and cover the cost. Your buyer gets them once an offer is accepted.', 'If it’s a condo', 'Included'],
 ];
 

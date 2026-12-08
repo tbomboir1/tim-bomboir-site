@@ -152,7 +152,7 @@ const html = `<!DOCTYPE html>
   <!-- Placeholder for the Tim and Spencer photo/video: /images/tim-spencer.jpg (not supplied yet). The hero keeps the two crossfading photos until then. -->
   <p class="eyebrow fade">Selling in Saskatoon · The Open Book Plan</p>
   <h1 class="fade">Selling your home shouldn’t feel like a test you didn’t study for.</h1>
-  <p class="sub fade">The Open Book Plan walks you through every step of your sale, so you understand each decision before you make it. A price you can see the reasoning for, a reasonable timeline, and as little stress as we can manage.</p>
+  <p class="sub fade">The Open Book Plan walks you through every step of your sale, so you understand each decision before you make it. You get a price with the reasoning shown, a realistic timeline, and as little stress as we can manage.</p>
   <div class="btn-row fade">
     <a class="pill big" href="#get-the-plan">Get the Open Book Plan</a>
     <a class="pill big ghost" href="${TIM_TEL}">Call or text Tim: ${TIM}</a>

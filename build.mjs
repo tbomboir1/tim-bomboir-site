@@ -43,8 +43,8 @@ const quotes = [
 ];
 
 const means = [
-  ['A teacher first.', 'Thirty years of explaining hard things simply. You’ll understand every offer, condition and date before you sign anything.'],
-  ['Two Bomboirs on your sale.', 'Tim leads your sale and walks you through each decision. Spencer runs the launch and the ads. Questions get answered faster and showings get covered.'],
+  ['Clear explanations.', 'I bring 30 years of teaching to real estate. You’ll understand every offer, condition and date before you sign anything.'],
+  ['A father and son team.', 'You get both of us working on your sale. Tim brings a teacher’s skill at explaining, and Spencer brings marketing and technical expertise. That means faster answers and showings that get covered.'],
   ['Nothing behind closed doors.', 'The same data we’re looking at, a Friday update every week, and a promise you can leave.'],
   ['Selling from away.', 'E-signatures, planned showings and weekly updates for out-of-town parents selling a student condo, so you never need to make the drive.'],
   ['All of Saskatoon.', 'Citywide, with deep knowledge of the east side.'],
@@ -241,7 +241,7 @@ ${quotes.map(([q, n]) => `      <blockquote class="fade"><p>“${esc(q)}”</p><
 
 <section class="panel" id="about" aria-labelledby="about-h">
   <div class="wrap">
-    <h2 id="about-h" class="fade">A teacher first. A family team always.</h2>
+    <h2 id="about-h" class="fade">A teacher’s approach. A family team.</h2>
     <div class="people" style="margin-top:36px">
       <div class="person fade">
         <div class="ph" data-placeholder="/images/tim.jpg" role="img" aria-label="Tim Bomboir, REALTOR®">Photo of Tim coming soon</div>
@@ -251,7 +251,7 @@ ${quotes.map(([q, n]) => `      <blockquote class="fade"><p>“${esc(q)}”</p><
       <div class="person fade">
         <div class="ph" data-placeholder="/images/spencer.jpg" role="img" aria-label="Spencer Bomboir, REALTOR®">Photo of Spencer coming soon</div>
         <h3>Spencer Bomboir.</h3>
-        <p>Spencer is Tim’s son and the other half of the Bomboir Real Estate Team. He brings a background in sales and marketing to your launch, your listing page and your Facebook ads. Two of us on your sale means faster answers and showings that get covered.</p>
+        <p>Spencer is Tim’s son and the other half of the Bomboir Real Estate Team. He brings marketing and technical expertise to your sale. We work as a team, so you get faster answers and showings that get covered.</p>
       </div>
     </div>
     <h3 class="sub-h fade">What that means for you</h3>

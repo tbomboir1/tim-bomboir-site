@@ -1,6 +1,6 @@
 {
   "SHOW_PROMISES": false,
-  "SHOW_TESTIMONIALS": false,
+  "SHOW_TESTIMONIALS": true,
   "SHOW_PAST_CLIENT_LINE": false,
   "siteUrl": "https://timbomboir.ca/",
   "privacyPolicyExists": false

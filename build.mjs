@@ -61,7 +61,7 @@ const steps = [
 const stepsOut = PROM ? steps : steps.map(([t, b]) => t === 'Sit down at your kitchen table.' ? [t, 'We go through your price with the sales behind it, the plan and our fee, with the math shown. You don’t decide that day unless you want to.'] : [t, b]);
 
 const faqAll = [
-  ['What does it cost?', 'One fee for every home, tiered so the rate drops as the price goes up. Half goes to the agent who brings the buyer. Our half pays for everything in the plan, plus the brokerage and our time to closing. We’ll show you the exact numbers for your home when we meet, with the math written out, before you sign any contracts.'],
+  ['What does it cost?', 'We’ll show you the exact numbers for your home when we meet, with the math written out. Before you sign any contracts.'],
   ['Do I have to decide at the first meeting?', 'No. Take the plan home, read it over, and call either of us with questions. You need to understand it before you decide anything.'],
   ['What if I’m not happy once we’re listed?', 'Tell us, and we’ll release you from the listing. No penalty and no hard feelings. It’s the first of our three promises.', 'promises'],
   ['Should I get a pre-listing inspection?', 'It’s optional, and available on request. It finds issues early, while you can still choose: fix it, price for it, or disclose it. Once a material problem is known, it belongs on the Property Condition Statement, so we’ll talk that through before you decide.'],

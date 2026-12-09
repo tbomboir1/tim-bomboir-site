@@ -251,7 +251,7 @@ ${quotes.map(([q, n]) => `      <blockquote class="fade"><p>“${esc(q)}”</p><
       <div class="person fade">
         <div class="ph" data-placeholder="/images/spencer.jpg" role="img" aria-label="Spencer Bomboir, REALTOR®">Photo of Spencer coming soon</div>
         <h3>Spencer Bomboir.</h3>
-        <p>Spencer is Tim’s son and the other half of the Bomboir Real Estate Team. He brings marketing and technical expertise to your sale. We work as a team, so you get faster answers and showings that get covered.</p>
+        <p>Spencer is the other half of the Bomboir Real Estate Team. He brings marketing and technical expertise to your sale. We work as a team, so you get faster answers and showings that get covered.</p>
       </div>
     </div>
     <h3 class="sub-h fade">What that means for you</h3>

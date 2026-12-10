@@ -312,7 +312,7 @@ ${faq.map(([q, a]) => `      <details><summary>${q}</summary><p>${a}</p></detail
     <p class="lead fade">The same approach works on the other side: we explain it first, and you decide. Call Tim, or start with the Buyer Readiness Quiz.</p>
     <div class="btn-row fade">
       <a class="pill solid big" href="${TIM_TEL}">Call Tim</a>
-      <a class="pill line big" href="https://skhomereport.com/buyers/" rel="noopener">Buyer Readiness Quiz</a>
+      <a class="pill line big" href="https://buyerreadiness.tbomboir.workers.dev/" rel="noopener">Buyer Readiness Quiz</a>
     </div>
   </div>
 </section>

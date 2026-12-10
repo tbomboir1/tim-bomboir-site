@@ -338,10 +338,39 @@ ${faq.map(([q, a]) => `      <details><summary>${q}</summary><p>${a}</p></detail
 </html>
 `;
 
+/* ---------- privacy page ---------- */
+const pick = (re) => html.match(re)[0];
+const headerHtml = pick(/<header>[\s\S]*?<\/header>/).replace(/href="#/g, 'href="/#');
+const footerHtml = pick(/<footer class="site">[\s\S]*?<\/footer>/);
+const privacyHtml = `<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy \u00b7 Tim Bomboir</title>
+<meta name="description" content="How Tim and Spencer Bomboir handle personal information collected through this website.">
+<link rel="canonical" href="${URL_}privacy">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+${headerHtml}
+<main id="main" class="doc"><div class="wrap">
+${readFileSync('src/privacy-body.html', 'utf8')}
+</div></main>
+${footerHtml}
+</body>
+</html>
+`;
+
 /* ---------- output ---------- */
 rmSync('dist', { recursive: true, force: true });
 mkdirSync('dist', { recursive: true });
 writeFileSync('dist/index.html', html);
+writeFileSync('dist/privacy.html', privacyHtml);
 cpSync('src/styles.css', 'dist/styles.css');
 cpSync('src/app.js', 'dist/app.js');
 cpSync('images', 'dist/images', { recursive: true });

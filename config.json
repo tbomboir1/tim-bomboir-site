@@ -3,5 +3,5 @@
   "SHOW_TESTIMONIALS": true,
   "SHOW_PAST_CLIENT_LINE": false,
   "siteUrl": "https://timbomboir.ca/",
-  "privacyPolicyExists": false
+  "privacyPolicyExists": true
 }

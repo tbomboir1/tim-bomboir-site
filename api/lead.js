@@ -69,7 +69,7 @@ async function deliver(lead, note, req) {
   let any = false;
 
   // Lead goes to Rechat when RECHAT_LEAD_CHANNEL_ID is set.
-  if (process.env.RECHAT_LEAD_CHANNEL_ID) {
+  if (process.env.RECHAT_LEAD_CHANNEL_ID || process.env.RECHAT_PLAN_CHANNEL_ID) {
     await rechatLead(lead, note, req);
     any = true;
   }
@@ -98,7 +98,8 @@ async function deliver(lead, note, req) {
 // POST https://api.rechat.com/leads/channels/{lead_channel}/webhook
 // The lead channel id is both the endpoint id and the auth key, so it lives in an env var.
 async function rechatLead(lead, note, req) {
-  const channel = process.env.RECHAT_LEAD_CHANNEL_ID;
+  // The plan form can have its own lead channel (RECHAT_PLAN_CHANNEL_ID) so a Rechat Flow can email only those leads.
+  const channel = (lead.form_source === 'open-book-plan' && process.env.RECHAT_PLAN_CHANNEL_ID) || process.env.RECHAT_LEAD_CHANNEL_ID;
   const [first, ...rest] = lead.name.split(/\s+/);
   const payload = {
     first_name: first,

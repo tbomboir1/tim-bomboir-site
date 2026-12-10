@@ -10,6 +10,7 @@ or `[home-valuation]`, so the two forms are easy to tell apart.
 
 Vercel environment variables (Production):
 - `RECHAT_LEAD_CHANNEL_ID`: the timbomboir.ca lead channel. Acts as the key, so keep it out of the code.
+- `RECHAT_PLAN_CHANNEL_ID` (optional): a separate lead channel just for the plan form, so a Rechat Flow can email only those leads. Falls back to the main channel when unset.
 - `SITE_URL`: used for the plan PDF link.
 - `LEAD_WEBHOOK_URL` (optional): also send each lead to a JSON webhook (Zapier, Make...) for emails.
 - `NOTIFY_EMAIL` (optional, default tbomboir@gmail.com), used only by the webhook.

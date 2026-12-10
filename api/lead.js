@@ -53,7 +53,7 @@ export default async function handler(req, res) {
   ].filter(Boolean).join('\n');
 
   try {
-    const delivered = await deliver(lead, note);
+    const delivered = await deliver(lead, note, req);
     if (!delivered) {
       console.error('lead endpoint: no delivery configured (set LEAD_WEBHOOK_URL or the Rechat variables)');
       return res.status(503).json({ error: 'not_configured' });
@@ -65,14 +65,12 @@ export default async function handler(req, res) {
   }
 }
 
-async function deliver(lead, note) {
+async function deliver(lead, note, req) {
   let any = false;
 
-  // TODO (needs Tim): Rechat SDK/API call for channel RECHAT_LEAD_CHANNEL_ID
-  // (timbomboir.ca channel 97f996af-1e56-43fb-825a-bda736eeaad8). The Rechat call format
-  // has not been confirmed, so it is not guessed here. Put it in rechatLead() below.
+  // Lead goes to Rechat when RECHAT_LEAD_CHANNEL_ID is set.
   if (process.env.RECHAT_LEAD_CHANNEL_ID) {
-    await rechatLead(lead, note);
+    await rechatLead(lead, note, req);
     any = true;
   }
 
@@ -96,8 +94,28 @@ async function deliver(lead, note) {
   return any;
 }
 
-async function rechatLead() {
-  throw new Error('Rechat delivery not implemented yet: confirm the SDK call with Tim/Rechat');
+// Rechat Lead Capture API (documented at help.rechat.com > Lead Capture API Docs):
+// POST https://api.rechat.com/leads/channels/{lead_channel}/webhook
+// The lead channel id is both the endpoint id and the auth key, so it lives in an env var.
+async function rechatLead(lead, note, req) {
+  const channel = process.env.RECHAT_LEAD_CHANNEL_ID;
+  const [first, ...rest] = lead.name.split(/\s+/);
+  const payload = {
+    first_name: first,
+    ...(rest.length ? { last_name: rest.join(' ') } : {}),
+    email: lead.email,
+    ...(lead.phone ? { phone_number: lead.phone } : {}),
+    tag: [lead.form_source],
+    lead_source: 'Website',
+    note,
+    referer_url: (req && req.headers && (req.headers.referer || req.headers.origin)) || undefined,
+  };
+  const r = await fetch(`https://api.rechat.com/leads/channels/${encodeURIComponent(channel)}/webhook`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  if (!r.ok) throw new Error('rechat ' + r.status);
 }
 
 function safeJson(s) { try { return JSON.parse(s); } catch { return {}; } }

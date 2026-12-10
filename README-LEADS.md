@@ -1,17 +1,21 @@
-# Lead delivery setup (needs Tim)
+# Lead delivery
 
-Both forms post to `/api/lead` (`api/lead.js`). It validates, drops honeypot hits, rate-limits, tags the lead
-with `[open-book-plan]` or `[home-valuation]`, then delivers. **Until one delivery method is configured the
-endpoint returns an error and the form shows its "Something went wrong... call Tim" message.**
+Both forms post to `/api/lead` (`api/lead.js`). It validates, drops honeypot hits, rate-limits, then sends the
+lead to Rechat with the documented Lead Capture API:
 
-Set these in Vercel > Project > Settings > Environment Variables:
+`POST https://api.rechat.com/leads/channels/{RECHAT_LEAD_CHANNEL_ID}/webhook`
 
-- `LEAD_WEBHOOK_URL`: any JSON webhook (Zapier, Make, Pipedream). It receives the lead plus `notify_to`
-  (Tim's email), and for the plan form `send_plan_to` and `plan_url` so it can send the plan email.
-- `RECHAT_LEAD_CHANNEL_ID`: `97f996af-1e56-43fb-825a-bda736eeaad8`. The Rechat call itself is **not written yet**
-  (`rechatLead()` in `api/lead.js`) because the SDK format was not confirmed. Do not set this variable until it is.
-- `NOTIFY_EMAIL` (optional, default tbomboir@gmail.com), `SITE_URL` (for the PDF link).
+Each lead is tagged `open-book-plan` or `home-valuation` (Rechat `tag`) and the note starts with `[open-book-plan]`
+or `[home-valuation]`, so the two forms are easy to tell apart.
 
-Feature flags live in `config.json` (`SHOW_PROMISES`, `SHOW_TESTIMONIALS`, `SHOW_PAST_CLIENT_LINE`).
-Change one and redeploy; the build adjusts nav, FAQ, meta text and JSON-LD.
-Build: `node build.mjs` writes `dist/`.
+Vercel environment variables (Production):
+- `RECHAT_LEAD_CHANNEL_ID`: the timbomboir.ca lead channel. Acts as the key, so keep it out of the code.
+- `SITE_URL`: used for the plan PDF link.
+- `LEAD_WEBHOOK_URL` (optional): also send each lead to a JSON webhook (Zapier, Make...) for emails.
+- `NOTIFY_EMAIL` (optional, default tbomboir@gmail.com), used only by the webhook.
+
+If no delivery is configured, or Rechat rejects the lead, the visitor sees the error message instead of a false success.
+
+Not done yet: the automatic plan email with the PDF link (Rechat does not send it from this call).
+
+Feature flags live in `config.json`. Build: `node build.mjs` writes `dist/`.

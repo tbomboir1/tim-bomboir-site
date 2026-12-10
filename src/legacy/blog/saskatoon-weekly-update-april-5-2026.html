@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saskatoon Weekly Market Update: Week Ending April 5, 2026 | Tim Bomboir</title>
+  <meta name="description" content="94 new listings, 195 total sales, 38% of homes selling over asking. Here's what Saskatoon's MLS data showed for the week ending April 5, 2026.">
+  <link rel="stylesheet" href="/legacy.css?v=8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400..800;1,400..800&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&display=swap" rel="stylesheet">
+  <style>
+    /* ===== POST HERO ===== */
+    .post-hero {
+      padding: 140px 0 60px;
+      background: var(--dark);
+      border-bottom: 1px solid #333;
+    }
+
+    .post-hero-inner {
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    .post-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8125rem;
+      color: #555;
+      margin-bottom: 24px;
+    }
+
+    .post-breadcrumb a { color: #555; transition: color 0.2s; }
+    .post-breadcrumb a:hover { color: var(--orange); }
+    .post-breadcrumb span { color: #333; }
+
+    .post-category-tag {
+      display: inline-block;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: var(--orange);
+      color: #141414;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+    }
+
+    .post-date-sub {
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #555;
+      margin-bottom: 12px !important;
+    }
+
+    .post-hero h1 {
+      font-family: var(--font-heading); letter-spacing: -0.02em;
+      font-size: 2.024rem;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 20px;
+    }
+
+    .post-hero h1 em { font-style: italic; }
+
+    .post-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.9375rem;
+      color: #555;
+      flex-wrap: wrap;
+    }
+
+    .post-meta .dot { width: 3px; height: 3px; background: #444; border-radius: 50%; }
+
+    .post-author { display: flex; align-items: center; gap: 8px; }
+
+    .author-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #333;
+      flex-shrink: 0;
+    }
+
+    .author-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* ===== POST BODY ===== */
+    .post-body {
+      padding: 64px 0 80px;
+      background: var(--darker);
+      border-top: 1px solid #2a2a2a;
+    }
+
+    .post-content {
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    .post-content p {
+      color: var(--text-gray);
+      font-size: 1.0625rem;
+      line-height: 1.85;
+      margin-bottom: 24px;
+    }
+
+    .post-content p strong { color: var(--white); font-weight: 600; }
+
+    .post-content h2 {
+      font-family: var(--font-heading);
+      font-size: 1.38rem;
+      font-weight: 600;
+      color: var(--white);
+      margin: 48px 0 16px;
+      padding-top: 8px;
+    }
+
+    .post-content ul {
+      padding-left: 24px;
+      margin-bottom: 24px;
+    }
+
+    .post-content li {
+      color: var(--text-gray);
+      font-size: 1.0625rem;
+      line-height: 1.8;
+      margin-bottom: 8px;
+    }
+
+    .post-content li strong { color: var(--white); }
+
+    .post-divider {
+      border: none;
+      border-top: 1px solid #222;
+      margin: 48px 0;
+    }
+
+    /* ===== WEEK STATS BAR ===== */
+    .week-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 40px 0;
+    }
+
+    .week-stat {
+      background: var(--card-bg);
+      border: 1px solid #3a3a3a;
+      border-radius: 10px;
+      padding: 20px 16px;
+      text-align: center;
+    }
+
+    .week-stat-value {
+      font-family: var(--font-heading);
+      font-size: 1.656rem;
+      font-weight: 700;
+      color: var(--orange);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .week-stat-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #666;
+      line-height: 1.4;
+    }
+
+    .week-stat.highlight {
+      border-color: var(--orange);
+      background: rgba(232, 99, 43, 0.07);
+    }
+
+    .week-stat.highlight .week-stat-value { color: var(--white); }
+
+    /* ===== OVER-ASKING LIST ===== */
+    .over-asking-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 24px 0;
+    }
+
+    .over-asking-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--card-bg);
+      border: 1px solid #3a3a3a;
+      border-radius: 8px;
+      padding: 14px 20px;
+    }
+
+    .oa-rank {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: #444;
+      width: 20px;
+      flex-shrink: 0;
+    }
+
+    .oa-hood {
+      flex: 1;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--white);
+    }
+
+    .oa-premium {
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #81c784;
+      white-space: nowrap;
+    }
+
+    .oa-pct {
+      font-size: 0.8125rem;
+      color: #555;
+      white-space: nowrap;
+      min-width: 56px;
+      text-align: right;
+    }
+
+    /* ===== HOT / NOT COLUMNS ===== */
+    .hot-not {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin: 24px 0;
+    }
+
+    .hot-col, .not-col {
+      border-radius: 10px;
+      padding: 24px;
+    }
+
+    .hot-col {
+      background: rgba(129, 199, 132, 0.06);
+      border: 1px solid rgba(129, 199, 132, 0.2);
+    }
+
+    .not-col {
+      background: rgba(239, 154, 154, 0.06);
+      border: 1px solid rgba(239, 154, 154, 0.2);
+    }
+
+    .hot-col h4 {
+      font-size: 0.875rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #81c784;
+      margin-bottom: 16px;
+    }
+
+    .not-col h4 {
+      font-size: 0.875rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #ef9a9a;
+      margin-bottom: 16px;
+    }
+
+    .neighbourhood-item {
+      margin-bottom: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #1e1e1e;
+    }
+
+    .neighbourhood-item:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .neighbourhood-item .hood-name {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+
+    .neighbourhood-item p {
+      font-size: 1rem !important;
+      color: var(--text-gray);
+      line-height: 1.6 !important;
+      margin-bottom: 0 !important;
+    }
+
+    /* ===== PROPERTY TYPE CARDS ===== */
+    .prop-types {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 24px 0;
+    }
+
+    .prop-card {
+      background: var(--card-bg);
+      border: 1px solid #3a3a3a;
+      border-radius: 10px;
+      padding: 22px 18px;
+    }
+
+    .prop-card.soft { border-color: rgba(239, 154, 154, 0.3); }
+
+    .prop-type-label {
+      font-size: 0.875rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 12px;
+    }
+
+    .prop-card.soft .prop-type-label { color: #ef9a9a; }
+
+    .prop-stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+
+    .prop-stat-name {
+      font-size: 0.875rem;
+      color: #555;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .prop-stat-val {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--light-gray);
+    }
+
+    .prop-stat-val.over { color: #81c784; }
+    .prop-stat-val.under { color: #ef9a9a; }
+
+    .prop-verdict {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #2a2a2a;
+      font-size: 0.8125rem;
+      color: var(--text-gray);
+      line-height: 1.5;
+      font-style: italic;
+    }
+
+    /* ===== DOM CALLOUT ===== */
+    .dom-callout {
+      background: var(--card-bg);
+      border: 1px solid #3a3a3a;
+      border-radius: 10px;
+      padding: 28px 32px;
+      margin: 32px 0;
+      display: flex;
+      gap: 28px;
+      align-items: flex-start;
+    }
+
+    .dom-number {
+      font-family: var(--font-heading);
+      font-size: 2.76rem;
+      font-weight: 700;
+      color: var(--orange);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .dom-number span {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #555;
+      margin-top: 4px;
+      font-family: var(--font-body);
+    }
+
+    .dom-text p {
+      font-size: 1rem !important;
+      margin-bottom: 10px !important;
+    }
+
+    .dom-text p:last-child { margin-bottom: 0 !important; }
+
+    /* ===== AUTHOR BIO ===== */
+    .author-bio {
+      max-width: 740px;
+      margin: 56px auto 0;
+      background: var(--card-bg);
+      border: 1px solid #333;
+      border-radius: 12px;
+      padding: 32px;
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+    }
+
+    .author-bio-avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #333;
+    }
+
+    .author-bio-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .author-bio-text h3 { font-size: 1rem; font-weight: 700; margin-bottom: 4px; color: var(--white); }
+    .author-bio-text .author-title { font-size: 0.8125rem; color: var(--orange); margin-bottom: 10px; font-weight: 500; }
+    .author-bio-text p { font-size: 1rem; color: var(--text-gray); line-height: 1.65; margin-bottom: 0; }
+
+    /* ===== CTA ===== */
+    .post-cta {
+      padding: 72px 0;
+      background: var(--dark);
+      border-top: 3px solid var(--orange);
+      border-bottom: 3px solid var(--orange);
+      text-align: center;
+    }
+
+    .post-cta h2 { font-family: var(--font-heading); font-size: 1.472rem; font-weight: 600; margin-bottom: 8px; }
+    .post-cta p { color: var(--text-gray); margin-bottom: 28px; font-size: 1rem; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .post-hero h1 { font-size: 1.6rem; }
+      .author-bio { flex-direction: column; }
+      .week-stats { grid-template-columns: repeat(2, 1fr); }
+      .hot-not { grid-template-columns: 1fr; }
+      .prop-types { grid-template-columns: 1fr; }
+      .dom-callout { flex-direction: column; gap: 12px; }
+      .oa-pct { display: none; }
+    }
+  </style>
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '213296378454611');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=213296378454611&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container header-inner">
+      <div class="logo">
+        <a href="../index.html">
+          <img src="../images/tim-logo.png?v=2" alt="Tim Bomboir | Boyes Group Realty" class="logo-img">
+        </a>
+      </div>
+      <nav class="nav">
+        <a href="../about.html">ABOUT</a>
+        <a href="../faq.html">FAQ</a>
+        <a href="../blog.html" class="nav-active">BLOG</a>
+        <a href="../contact.html">CONTACT</a>
+        <a href="../contact.html" class="nav-cta">WORK WITH ME ▸</a>
+      </nav>
+      <button class="mobile-menu-btn" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- POST HERO -->
+  <section class="post-hero">
+    <div class="container post-hero-inner">
+      <div class="post-breadcrumb">
+        <a href="../blog.html">Blog</a>
+        <span>›</span>
+        <span>Market Update</span>
+      </div>
+      <span class="post-category-tag">Market Update</span>
+      <p class="post-date-sub">Week Ending April 5, 2026</p>
+      <h1>Saskatoon Weekly Market Update: <em>Spring is Moving Fast</em></h1>
+      <div class="post-meta">
+        <div class="post-author">
+          <div class="author-avatar">
+            <img src="../images/tim-hero.jpeg" alt="Tim Bomboir">
+          </div>
+          <span>Tim Bomboir</span>
+        </div>
+        <span class="dot"></span>
+        <span>April 2026</span>
+        <span class="dot"></span>
+        <span>4 min read</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- POST BODY -->
+  <section class="post-body">
+    <div class="container">
+      <div class="post-content">
+
+        <p>Spring is here and the Saskatoon market is moving. Here's what the MLS data told us this week.</p>
+
+        <!-- WEEK STATS -->
+        <div class="week-stats">
+          <div class="week-stat">
+            <div class="week-stat-value">94</div>
+            <div class="week-stat-label">New Listings</div>
+          </div>
+          <div class="week-stat">
+            <div class="week-stat-value">87</div>
+            <div class="week-stat-label">Firm Solds</div>
+          </div>
+          <div class="week-stat">
+            <div class="week-stat-value">108</div>
+            <div class="week-stat-label">Conditional Solds</div>
+          </div>
+          <div class="week-stat highlight">
+            <div class="week-stat-value">2:1</div>
+            <div class="week-stat-label">Sales vs. New Supply</div>
+          </div>
+        </div>
+
+        <p>195 total sales activity against 94 new listings. Demand is outpacing new supply by roughly 2:1 right now — inventory is being absorbed faster than it's arriving. For context, a balanced market usually sits closer to 1:1. We're well past that.</p>
+
+        <hr class="post-divider">
+
+        <h2>What's Selling Over Asking</h2>
+
+        <p><strong>33 of 87 firm solds (38%) went over list price this week.</strong> That's a big number. The biggest premiums landed in established neighbourhoods with limited inventory.</p>
+
+        <div class="over-asking-list">
+          <div class="over-asking-row">
+            <span class="oa-rank">#1</span>
+            <span class="oa-hood">Montgomery Place <span style="font-weight:400;color:#555;font-size:0.82rem">— detached</span></span>
+            <span class="oa-premium">+$120,100</span>
+            <span class="oa-pct">24% over list</span>
+          </div>
+          <div class="over-asking-row">
+            <span class="oa-rank">#2</span>
+            <span class="oa-hood">Wildwood <span style="font-weight:400;color:#555;font-size:0.82rem">— detached</span></span>
+            <span class="oa-premium">+$91,000</span>
+            <span class="oa-pct">13% over list</span>
+          </div>
+          <div class="over-asking-row">
+            <span class="oa-rank">#3</span>
+            <span class="oa-hood">Silverwood Heights <span style="font-weight:400;color:#555;font-size:0.82rem">— detached</span></span>
+            <span class="oa-premium">+$85,100</span>
+            <span class="oa-pct">13.3% over list</span>
+          </div>
+          <div class="over-asking-row">
+            <span class="oa-rank">#4</span>
+            <span class="oa-hood">Stonebridge <span style="font-weight:400;color:#555;font-size:0.82rem">— detached</span></span>
+            <span class="oa-premium">+$50,100</span>
+            <span class="oa-pct">7.2% over list</span>
+          </div>
+          <div class="over-asking-row">
+            <span class="oa-rank">#5</span>
+            <span class="oa-hood">Briarwood <span style="font-weight:400;color:#555;font-size:0.82rem">— detached</span></span>
+            <span class="oa-premium">+$45,100</span>
+            <span class="oa-pct">7.5% over list</span>
+          </div>
+        </div>
+
+        <p>Two homes in <strong>Mayfair</strong> both sold in 2 days, going 20% and 24% over asking. These were entry-level properties ($149,900 and $169,900 listed) — likely competitive bidding from first-time buyers or investors. If you're seeing a pattern here, it's detached homes. 25 of the 33 over-asking sales were detached properties. That's where the strongest buyer demand is right now.</p>
+
+        <hr class="post-divider">
+
+        <h2>What's Hot — What's Not</h2>
+
+        <div class="hot-not">
+          <div class="hot-col">
+            <h4>🔥 Moving Fast</h4>
+            <div class="neighbourhood-item">
+              <div class="hood-name">Brighton</div>
+              <p>Busiest neighbourhood in the city. 21 conditionals and 7 firm solds against only 3 new listings. 28 sales on 3 new listings. Most firm solds at or above list.</p>
+            </div>
+            <div class="neighbourhood-item">
+              <div class="hood-name">Rosewood</div>
+              <p>11 conditionals, 4 firm solds on 7 new listings. Still absorbing faster than supply is arriving.</p>
+            </div>
+            <div class="neighbourhood-item">
+              <div class="hood-name">Briarwood</div>
+              <p>Zero new listings this week, but moved 5 conditionals and 3 firm solds. No competing listings — a strong position for any seller.</p>
+            </div>
+          </div>
+          <div class="not-col">
+            <h4>⟳ Finding Footing</h4>
+            <div class="neighbourhood-item">
+              <div class="hood-name">Pleasant Hill</div>
+              <p>All 3 firm solds came in under asking. Two sat 90+ days on the market. Sellers are still working through pricing expectations.</p>
+            </div>
+            <div class="neighbourhood-item">
+              <div class="hood-name">Evergreen</div>
+              <p>Plenty of activity but 4 of 6 firm solds went under asking. Softness is mostly in the attached and apartment segments.</p>
+            </div>
+            <div class="neighbourhood-item">
+              <div class="hood-name">King George</div>
+              <p>Single sale at 126 days on market, nearly $10,000 under asking. Long sits like that usually come down to one thing: pricing.</p>
+            </div>
+          </div>
+        </div>
+
+        <hr class="post-divider">
+
+        <h2>By Property Type</h2>
+
+        <div class="prop-types">
+          <div class="prop-card">
+            <div class="prop-type-label">Detached</div>
+            <div class="prop-stat-row">
+              <span class="prop-stat-name">Sales</span>
+              <span class="prop-stat-val">49</span>
+            </div>
+            <div class="prop-stat-row">
+              <span class="prop-stat-name">Avg. List</span>
+              <span class="prop-stat-val">$521,684</span>
+            </div>
+            <div class="prop-stat-row">
+              <span class="prop-stat-name">Avg. Sold</span>
+              <span class="prop-stat-val over">$531,457</span>
+            </div>
+            <div class="prop-stat-row">
+              <span class="prop-stat-name">Avg. DOM</span>
+              <span class="prop-stat-val">25 days</span>
+            </div>
+            <div class="prop-verdict">Half went over asking. This is the strongest segment in the spring market right now.</div>
+          </div>
+          <div class="prop-card">
+            <div class="prop-type-label">Attached</div>
+            <div class="prop-stat-row">
+              <span class="prop-stat-name">Sales</span>
+              <span class="prop-stat-val">17</span>
+            </div>
+            <div class="prop-stat-row">
+              <span class="prop-stat-name">Avg. List</span>
+              <span class="prop-stat-val">$397,965</span>
+            </div>
+            <div class="prop-stat-row">
+              <span class="prop-stat-name">Avg. Sold</span>
+              <span class="prop-stat-val over">$399,429</span>
+            </div>
+            <div class="prop-stat-row">
+              <span class="prop-stat-name">Avg. DOM</span>
+              <span class="prop-stat-val">23 days</span>
+            </div>
+            <div class="prop-verdict">Nearly half sold at full ask. Steady and consistent — no red flags here.</div>
+          </div>
+          <div class="prop-card soft">
+            <div class="prop-type-label">Apartment</div>
+            <div class="prop-stat-row">
+              <span class="prop-stat-name">Sales</span>
+              <span class="prop-stat-val">21</span>
+            </div>
+            <div class="prop-stat-row">
+              <span class="prop-stat-name">Avg. List</span>
+              <span class="prop-stat-val">$285,919</span>
+            </div>
+            <div class="prop-stat-row">
+              <span class="prop-stat-name">Avg. Sold</span>
+              <span class="prop-stat-val under">$284,471</span>
+            </div>
+            <div class="prop-stat-row">
+              <span class="prop-stat-name">Avg. DOM</span>
+              <span class="prop-stat-val">26 days</span>
+            </div>
+            <div class="prop-verdict">More than half sold under list. The softest segment right now — sellers need to be realistic on pricing.</div>
+          </div>
+        </div>
+
+        <hr class="post-divider">
+
+        <h2>Days on Market — What the Number Actually Means</h2>
+
+        <div class="dom-callout">
+          <div class="dom-number">~2<span>days to offer</span></div>
+          <div class="dom-text">
+            <p>The average DOM for firm solds this week was 25 days, with a median of 16. But here's what most people miss: most conditional sales have a roughly 14-day window before they go firm. So the DOM you see on a sold listing doesn't mean it sat that long without offers.</p>
+            <p>Subtract that 14-day conditional period and the <strong>real median time to accepted offer is closer to 2 days</strong>. The real average closer to 11. A lot of these homes had offers within the first week of hitting the market.</p>
+            <p>11 properties (13%) were essentially sold on day one — DOM of 7 days or less even with the conditional window factored in.</p>
+          </div>
+        </div>
+
+        <h2>The Takeaway</h2>
+
+        <p>Detached homes are driving this spring market. If it's priced right and in a desirable neighbourhood, it's getting offers fast and often going over asking. The apartment segment is still finding its footing — sellers there should expect some negotiation. Brighton, Rosewood, and Wildwood are absorbing inventory faster than it's coming on.</p>
+
+        <p>Every neighbourhood tells a different story, and the numbers change week to week. I put these reports together so you can see what's actually happening instead of guessing. If you have questions about your specific neighbourhood or situation, reach out anytime.</p>
+
+        <!-- AUTHOR BIO -->
+        <div class="author-bio">
+          <div class="author-bio-avatar">
+            <img src="../images/tim-hero.jpeg" alt="Tim Bomboir">
+          </div>
+          <div class="author-bio-text">
+            <h3>Tim Bomboir</h3>
+            <p class="author-title">Realtor® — Boyes Group Realty Inc.</p>
+            <p>Former educator turned Saskatoon realtor. After 30 years in teaching, I bring the same clarity and patience to real estate — breaking down complex decisions into steps you can actually act on.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="post-cta">
+    <div class="container">
+      <h2>Questions About Your Neighbourhood?</h2>
+      <p>I track the numbers every week. Happy to walk through what they mean for your situation.</p>
+      <a href="../contact.html" class="btn btn-primary">Get in Touch ▸</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-col footer-brand">
+        <div class="logo">
+          <img src="../images/tim-logo.png?v=2" alt="Tim Bomboir | Boyes Group Realty" class="logo-img">
+        </div>
+        <p class="footer-brokerage">Boyes Group Realty</p>
+        <p>714 Duchess Street<br>Saskatoon, SK<br>S7K 0R3</p>
+      </div>
+      <div class="footer-col footer-contact">
+        <p><span class="contact-label">Phone</span><a href="tel:3066219030">306-621-9030</a></p>
+        <p><span class="contact-label">Email</span><a href="mailto:tim@timbomboir.ca">tim@timbomboir.ca</a></p>
+      </div>
+      <div class="footer-col footer-quote">
+        <p><em>"Knowledge is power — especially when it comes to your home's value."</em></p>
+        <p><strong>— Tim Bomboir</strong></p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 Tim Bomboir | Boyes Group Realty &nbsp;·&nbsp; <a href="../privacy/">Privacy Policy</a></p>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelector('.mobile-menu-btn').addEventListener('click', () => {
+      document.querySelector('.nav').classList.toggle('active');
+    });
+    document.querySelectorAll('.nav a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.querySelector('.nav').classList.remove('active');
+      });
+    });
+  </script>
+
+
+<!-- ============================================================
+     Tim Bomboir contact widget
+     Paste this whole block just before </body> on every page.
+     To change colours, edit the two values under :root below.
+     ============================================================ -->
+<style>
+  :root {
+    --tb-widget-color: #e8632b;   /* brand orange */
+    --tb-widget-text: #ffffff;    /* text/icon colour on the button */
+  }
+  .tb-cw { position: fixed; right: 20px; bottom: 20px; z-index: 9999; font-family: inherit; }
+  .tb-cw__btn {
+    width: 60px; height: 60px; border-radius: 50%; border: none; cursor: pointer;
+    background: var(--tb-widget-color); color: #141414;
+    box-shadow: 0 4px 14px rgba(0,0,0,.25);
+    display: flex; align-items: center; justify-content: center;
+    transition: transform .15s ease;
+  }
+  .tb-cw__btn:hover { transform: scale(1.06); }
+  .tb-cw__btn:focus-visible { outline: 3px solid #f2b705; outline-offset: 3px; }
+  .tb-cw__btn svg { width: 28px; height: 28px; }
+  .tb-cw__btn { padding: 0; overflow: hidden; border: 3px solid var(--tb-widget-color); }
+  .tb-cw__btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tb-cw__btn svg { display: none; }
+  .tb-cw__btn.no-photo svg { display: block; }
+  .tb-cw__head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .tb-cw__head img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+  .tb-cw__head h2 { margin: 0; }
+  .tb-cw__head span { font-size: 13px; color: #666; }
+  .tb-cw__panel {
+    position: absolute; right: 0; bottom: 74px; width: 290px; max-width: calc(100vw - 40px);
+    background: #fff; color: #222; border-radius: 12px; padding: 18px;
+    box-shadow: 0 8px 28px rgba(0,0,0,.2);
+    opacity: 0; transform: translateY(10px); pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease;
+  }
+  .tb-cw.is-open .tb-cw__panel { opacity: 1; transform: translateY(0); pointer-events: auto; }
+  .tb-cw__panel h2 { margin: 0 0 4px; font-size: 18px; line-height: 1.3; }
+  .tb-cw__panel p { margin: 0 0 14px; font-size: 14px; line-height: 1.45; color: #555; }
+  .tb-cw__link {
+    display: block; padding: 10px 12px; margin-bottom: 8px; border-radius: 8px;
+    border: 1px solid #e3e3e3; text-decoration: none; color: #222; font-size: 15px;
+  }
+  .tb-cw__link:hover, .tb-cw__link:focus-visible { border-color: var(--tb-widget-color); background: #fdf1eb; }
+  .tb-cw__link--primary { background: var(--tb-widget-color); color: #141414; border-color: var(--tb-widget-color); text-align: center; margin: 12px 0 0; }
+  .tb-cw__link--primary:hover, .tb-cw__link--primary:focus-visible { background: var(--tb-widget-color); opacity: .9; }
+  @media (max-width: 480px) { .tb-cw { right: 14px; bottom: 14px; } }
+  @media print { .tb-cw { display: none; } }
+</style>
+
+<div class="tb-cw" id="tbContactWidget">
+  <div class="tb-cw__panel" id="tbContactPanel" role="dialog" aria-label="Contact Tim" aria-hidden="true">
+    <div class="tb-cw__head">
+      <!-- Change src to the path of your headshot -->
+      <img src="/images/tim-hero.jpeg" alt="Tim Bomboir" onerror="this.style.display='none'">
+      <div>
+        <h2>Have a question?</h2>
+        <span>Tim Bomboir, REALTOR®</span>
+      </div>
+    </div>
+    <p>Reach me directly. No pitch, just the plan.</p>
+    <a class="tb-cw__link" href="tel:+13066219030">📞 Call 306-621-9030</a>
+    <a class="tb-cw__link" href="sms:+13066219030">💬 Text me</a>
+    <a class="tb-cw__link" href="mailto:tim@timbomboir.ca">✉️ tim@timbomboir.ca</a>
+    <!-- Point this at your contact page or form section -->
+    <a class="tb-cw__link tb-cw__link--primary" href="/contact.html">Send me a message</a>
+  </div>
+  <button class="tb-cw__btn" id="tbContactBtn" aria-controls="tbContactPanel" aria-expanded="false" aria-label="Open contact options">
+    <!-- Same headshot path as above. If it can't load, the chat icon shows instead. -->
+    <img src="/images/tim-hero.jpeg" alt="" onerror="this.remove(); document.getElementById('tbContactBtn').classList.add('no-photo');">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+    </svg>
+  </button>
+</div>
+
+<script>
+  (function () {
+    var wrap = document.getElementById('tbContactWidget');
+    var btn = document.getElementById('tbContactBtn');
+    var panel = document.getElementById('tbContactPanel');
+    function setOpen(open) {
+      wrap.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', open);
+      btn.setAttribute('aria-label', open ? 'Close contact options' : 'Open contact options');
+      panel.setAttribute('aria-hidden', !open);
+    }
+    btn.addEventListener('click', function () { setOpen(!wrap.classList.contains('is-open')); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', function (e) { if (!wrap.contains(e.target)) setOpen(false); });
+
+    // Auto-open once per visit after the visitor starts scrolling (not on form pages)
+    var KEY = 'tbWidgetSeen';
+    var seen = false;
+    try { seen = sessionStorage.getItem(KEY) === '1'; } catch (e) {}
+    btn.addEventListener('click', function () { try { sessionStorage.setItem(KEY, '1'); } catch (e) {} seen = true; });
+    if (!seen && !/contact|buyerintake|buyerquiz/.test(location.pathname)) {
+      var onScroll = function () {
+        if (window.scrollY > 300) {
+          window.removeEventListener('scroll', onScroll);
+          if (seen) return;
+          seen = true;
+          try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+          setOpen(true);
+        }
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+    }
+  })();
+</script>
+
+</body>
+</html>

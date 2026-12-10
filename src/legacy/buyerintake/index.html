@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buyer Intake Form | Tim Bomboir — Saskatoon Realtor</title>
+  <meta name="description" content="Starting the homebuying process with Tim Bomboir? Complete this short intake form so we're ready to move when the right home comes along.">
+  <link rel="stylesheet" href="/legacy.css?v=8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400..800;1,400..800&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&display=swap" rel="stylesheet">
+  <style>
+    /* ===== PAGE LAYOUT ===== */
+    .page-hero {
+      padding: 140px 0 60px;
+      background: var(--dark);
+      text-align: center;
+    }
+
+    .page-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 16px;
+    }
+
+    .page-hero h1 {
+      font-family: var(--font-heading); letter-spacing: -0.02em;
+      font-size: 2.024rem;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 16px;
+    }
+
+    .page-hero .subtitle {
+      color: var(--text-gray);
+      font-size: 1rem;
+      max-width: 520px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    .intake-section {
+      padding: 72px 0 100px;
+      background: var(--darker);
+      border-top: 1px solid #2a2a2a;
+    }
+
+    .intake-body {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* ===== INTRO ===== */
+    .intake-intro {
+      color: var(--text-gray);
+      font-size: 1rem;
+      line-height: 1.8;
+      margin-bottom: 52px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid #2a2a2a;
+    }
+
+    /* ===== SECTION HEADERS ===== */
+    .form-section-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    .form-section-tag {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      background: var(--orange);
+      color: #141414;
+      padding: 4px 10px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .form-section-title {
+      font-family: var(--font-heading);
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    /* ===== FIELD GROUPS ===== */
+    .field-group {
+      margin-bottom: 40px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid #242424;
+    }
+
+    .field-group:last-of-type {
+      border-bottom: none;
+    }
+
+    .field-topic {
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+
+    .field-explain {
+      color: var(--text-gray);
+      font-size: 1rem;
+      line-height: 1.75;
+      margin-bottom: 22px;
+    }
+
+    .field-explain ul {
+      margin: 10px 0 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .field-explain ul li {
+      padding: 5px 0 5px 20px;
+      position: relative;
+      font-size: 1rem;
+      color: var(--text-gray);
+      line-height: 1.6;
+    }
+
+    .field-explain ul li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--orange);
+      font-size: 0.8rem;
+      top: 6px;
+    }
+
+    /* ===== INPUTS ===== */
+    .field-pair {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+
+    .field-pair:last-child { margin-bottom: 0; }
+
+    .field-label {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--light-gray);
+      letter-spacing: 0.02em;
+    }
+
+    .field-label .optional {
+      font-weight: 400;
+      color: #555;
+      margin-left: 6px;
+    }
+
+    .field-label .required-mark {
+      color: var(--orange);
+      margin-left: 2px;
+    }
+
+    .intake-input,
+    .intake-textarea {
+      background: var(--dark);
+      border: 1px solid #3a3a3a;
+      border-radius: 8px;
+      padding: 13px 16px;
+      color: var(--white);
+      font-size: 1rem;
+      font-family: var(--font-body);
+      transition: border-color 0.2s;
+      outline: none;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .intake-input::placeholder,
+    .intake-textarea::placeholder { color: #4a4a4a; }
+
+    .intake-input:focus,
+    .intake-textarea:focus { border-color: var(--orange); }
+
+    .intake-textarea {
+      resize: vertical;
+      min-height: 110px;
+      line-height: 1.6;
+    }
+
+    /* Contact row — email + phone side by side on desktop */
+    .contact-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    /* ===== RADIO BUTTONS ===== */
+    .radio-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .radio-option {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 18px;
+      background: var(--dark);
+      border: 1px solid #3a3a3a;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .radio-option:hover {
+      border-color: #555;
+    }
+
+    .radio-option input[type="radio"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 17px;
+      height: 17px;
+      border: 2px solid #555;
+      border-radius: 50%;
+      flex-shrink: 0;
+      transition: border-color 0.2s;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .radio-option input[type="radio"]:checked {
+      border-color: var(--orange);
+      background: var(--orange);
+      box-shadow: inset 0 0 0 3px var(--dark);
+    }
+
+    .radio-option input[type="radio"]:checked ~ .radio-label {
+      color: var(--white);
+    }
+
+    .radio-option:has(input:checked) {
+      border-color: var(--orange);
+      background: rgba(232, 99, 43, 0.06);
+    }
+
+    .radio-label {
+      font-size: 1rem;
+      color: var(--text-gray);
+      transition: color 0.2s;
+      cursor: pointer;
+    }
+
+    /* ===== SECTION 2: INFORMATIONAL ===== */
+    .info-card {
+      background: var(--dark);
+      border: 1px solid #333;
+      border-top: 3px solid #3a3a3a;
+      border-radius: 10px;
+      padding: 32px 36px;
+      margin-bottom: 52px;
+    }
+
+    .info-card-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .info-card-tag {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      background: #2a2a2a;
+      color: #666;
+      border: 1px solid #3a3a3a;
+      padding: 4px 10px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .info-card-title {
+      font-family: var(--font-heading);
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--text-gray);
+    }
+
+    .info-item {
+      margin-bottom: 28px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid #222;
+    }
+
+    .info-item:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .info-item h4 {
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      font-weight: 600;
+      color: #888;
+      margin-bottom: 8px;
+    }
+
+    .info-item p {
+      color: #666;
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+
+    .info-item ul {
+      margin: 10px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .info-item ul li {
+      padding: 4px 0 4px 18px;
+      position: relative;
+      font-size: 1rem;
+      color: #666;
+      line-height: 1.65;
+    }
+
+    .info-item ul li::before {
+      content: '–';
+      position: absolute;
+      left: 0;
+      color: #444;
+    }
+
+    /* ===== CLOSING + SUBMIT ===== */
+    .intake-closing {
+      color: var(--text-gray);
+      font-size: 1rem;
+      line-height: 1.8;
+      margin-bottom: 36px;
+    }
+
+    .submit-area {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .intake-submit {
+      padding: 16px 32px;
+      background: var(--orange);
+      color: #141414;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: var(--font-body);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+      letter-spacing: 0.03em;
+      align-self: flex-start;
+    }
+
+    .intake-submit:hover {
+      background: var(--orange-hover);
+      transform: translateY(-2px);
+    }
+
+    .intake-submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .form-status {
+      font-size: 0.9375rem;
+      padding: 12px 16px;
+      border-radius: 6px;
+      display: none;
+    }
+
+    .form-status.error {
+      background: rgba(239, 83, 80, 0.1);
+      color: #ef9a9a;
+      border: 1px solid rgba(239, 83, 80, 0.2);
+      display: block;
+    }
+
+    /* ===== THANK YOU ===== */
+    .thank-you {
+      display: none;
+      text-align: center;
+      padding: 60px 0;
+    }
+
+    .thank-you.active { display: block; }
+
+    .thank-you-icon {
+      width: 56px;
+      height: 56px;
+      background: rgba(232, 99, 43, 0.1);
+      border: 1px solid rgba(232, 99, 43, 0.3);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+    }
+
+    .thank-you h2 {
+      font-family: var(--font-heading);
+      font-size: 1.656rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 14px;
+    }
+
+    .thank-you p {
+      color: var(--text-gray);
+      font-size: 1rem;
+      line-height: 1.75;
+      max-width: 440px;
+      margin: 0 auto 28px;
+    }
+
+    .thank-you a {
+      color: var(--orange);
+      transition: color 0.2s;
+    }
+
+    .thank-you a:hover { color: var(--orange-hover); }
+
+    /* honeypot — hidden from humans */
+    .hp-field { display: none; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 600px) {
+      .page-hero h1 { font-size: 1.7rem; }
+      .contact-row { grid-template-columns: 1fr; }
+      .info-card { padding: 24px 22px; }
+      .intake-submit { width: 100%; }
+    }
+  </style>
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '213296378454611');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=213296378454611&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container header-inner">
+      <div class="logo">
+        <a href="../index.html">
+          <img src="../images/tim-logo.png?v=2" alt="Tim Bomboir | Boyes Group Realty" class="logo-img">
+        </a>
+      </div>
+      <nav class="nav">
+        <a href="../about.html">ABOUT</a>
+        <a href="../faq.html">FAQ</a>
+        <a href="../blog.html">BLOG</a>
+        <a href="../contact.html">CONTACT</a>
+        <a href="../contact.html" class="nav-cta">WORK WITH ME ▸</a>
+      </nav>
+      <button class="mobile-menu-btn" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="page-hero">
+    <p class="page-label">New Buyer Client</p>
+    <h1>Information Required<br>for Making an Offer</h1>
+    <p class="subtitle">When the time comes to write an offer on a home, there are a few details we'll need to pull together.</p>
+  </section>
+
+  <!-- FORM SECTION -->
+  <section class="intake-section">
+    <div class="container">
+      <div class="intake-body">
+
+        <p class="intake-intro">Some of this we can sort out early so it's ready to go. The rest gets decided in the moment, based on the home and the situation.<br><br>Here's what's involved.</p>
+
+        <!-- ============================================
+             FORM
+        ============================================= -->
+        <form id="intakeForm">
+
+          <!-- honeypot spam protection -->
+          <div class="hp-field" aria-hidden="true">
+            <input type="text" name="website" id="hp" tabindex="-1" autocomplete="off">
+          </div>
+
+          <!-- ===== SECTION 1: UP FRONT ===== -->
+          <div class="form-section-header">
+            <span class="form-section-tag">Section 1</span>
+            <span class="form-section-title">Up front</span>
+          </div>
+
+          <!-- Contact info -->
+          <div class="field-group">
+            <div class="contact-row">
+              <div class="field-pair">
+                <label class="field-label" for="email">Email <span class="required-mark">*</span></label>
+                <input class="intake-input" type="email" id="email" name="email" required placeholder="Your email address">
+              </div>
+              <div class="field-pair">
+                <label class="field-label" for="phone">Phone <span class="required-mark">*</span></label>
+                <input class="intake-input" type="tel" id="phone" name="phone" required placeholder="Your phone number">
+              </div>
+            </div>
+          </div>
+
+          <!-- Legal names -->
+          <div class="field-group">
+            <h3 class="field-topic">Full legal names of everyone on the offer</h3>
+            <p class="field-explain">Whoever will appear on title needs to be on the offer. We'll verify identification when we meet. This is a standard requirement for real estate transactions in Saskatchewan.</p>
+            <div class="field-pair">
+              <label class="field-label" for="buyer1">Buyer 1 full legal name <span class="required-mark">*</span></label>
+              <input class="intake-input" type="text" id="buyer1" name="buyer1" required>
+            </div>
+            <div class="field-pair">
+              <label class="field-label" for="buyer2">Buyer 2 full legal name <span class="optional">(if applicable)</span></label>
+              <input class="intake-input" type="text" id="buyer2" name="buyer2" placeholder="Leave blank if only one buyer">
+            </div>
+          </div>
+
+          <!-- Mortgage pre-approval -->
+          <div class="field-group">
+            <h3 class="field-topic">Mortgage pre-approval</h3>
+            <p class="field-explain">We'll need the name of your bank or mortgage broker, along with a copy of your pre-approval letter. If you're still working on this, no worries. Let me know if you'd like a recommendation.</p>
+            <div class="field-pair">
+              <label class="field-label" for="lender">Bank or mortgage broker <span class="optional">(if applicable)</span></label>
+              <input class="intake-input" type="text" id="lender" name="lender" placeholder="e.g., RBC, or broker name">
+            </div>
+            <div class="field-pair">
+              <label class="field-label">Pre-approval status <span class="required-mark">*</span></label>
+              <div class="radio-group">
+                <label class="radio-option">
+                  <input type="radio" name="preapproval" value="In hand" required>
+                  <span class="radio-label">In hand</span>
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="preapproval" value="Working on it">
+                  <span class="radio-label">Working on it</span>
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="preapproval" value="Not started">
+                  <span class="radio-label">Not started</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Possession date -->
+          <div class="field-group">
+            <h3 class="field-topic">Preferred possession date</h3>
+            <p class="field-explain">This is the date you'd like the home to be yours. We'll match it against what the seller wants when an offer comes together.</p>
+            <div class="field-pair">
+              <label class="field-label" for="possession">Preferred possession date <span class="optional">(if you have one in mind)</span></label>
+              <input class="intake-input" type="text" id="possession" name="possession" placeholder="e.g., July 1, or early summer">
+            </div>
+            <div class="field-pair">
+              <label class="field-label" for="flexibility">Flexibility on possession date <span class="optional">(optional)</span></label>
+              <input class="intake-input" type="text" id="flexibility" name="flexibility" placeholder="e.g., flexible by a few weeks">
+            </div>
+          </div>
+
+          <!-- Catch-all -->
+          <div class="field-group">
+            <div class="field-pair">
+              <label class="field-label" for="other">Anything else we should know? <span class="optional">(optional)</span></label>
+              <textarea class="intake-textarea" id="other" name="other" placeholder="Any context that doesn't fit the fields above — neighbourhood preferences, timeline notes, anything on your mind."></textarea>
+            </div>
+          </div>
+
+        </form><!-- end form — submit button is below the informational section -->
+
+        <!-- ===== SECTION 2: INFORMATIONAL ONLY ===== -->
+        <div class="info-card">
+          <div class="info-card-header">
+            <span class="info-card-tag">Section 2</span>
+            <span class="info-card-title">When you're ready to make an offer</span>
+          </div>
+
+          <div class="info-item">
+            <h4>Offer price</h4>
+            <p>We'll look at recent comparable sales, the condition of the home, and what's happening in the market, then land on a number that makes sense for the property.</p>
+          </div>
+
+          <div class="info-item">
+            <h4>Deposit</h4>
+            <p>Every offer needs a deposit. The standard amount is $10,000, though it can be more depending on the property. A few things to know about how the deposit works:</p>
+            <ul>
+              <li>It's held in a trust account by Boyes Group Realty Inc.</li>
+              <li>If your offer is accepted, the deposit is applied to your purchase.</li>
+              <li>If your offer is not accepted, the deposit is returned to you.</li>
+            </ul>
+          </div>
+
+          <div class="info-item">
+            <h4>Conditions</h4>
+            <p>Conditions are protections built into the offer that let you walk away if something doesn't check out. Common ones include:</p>
+            <ul>
+              <li>Financing: confirming your mortgage goes through</li>
+              <li>Home inspection: getting a professional look at the property</li>
+              <li>Property Condition Disclosure Statement (PCDS): the seller's written disclosure about the home</li>
+              <li>Others may apply depending on the property, such as well water, septic, or condo documents</li>
+            </ul>
+            <p style="margin-top: 12px;">We'll talk through which conditions make sense for your specific situation.</p>
+          </div>
+        </div>
+
+        <!-- Closing line + submit -->
+        <p class="intake-closing">If anything here is unclear before we get to that point, just ask. No worries if it doesn't all stick the first time. We'll go through it again when the moment comes.</p>
+
+        <div class="submit-area">
+          <button type="submit" form="intakeForm" class="intake-submit" id="submitBtn">Send to Tim</button>
+          <div class="form-status" id="formStatus"></div>
+        </div>
+
+        <!-- Thank you state -->
+        <div class="thank-you" id="thankYou">
+          <div class="thank-you-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e8632b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </div>
+          <h2>Got it. Thank you.</h2>
+          <p>I'll be in touch soon. In the meantime, if you have any questions feel free to reach me directly at <a href="mailto:tim@timbomboir.ca">tim@timbomboir.ca</a> or <a href="tel:3066219030">306-621-9030</a>.</p>
+          <a href="../index.html" style="font-size: 0.88rem; color: #555;">← Back to timbomboir.ca</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-col footer-brand">
+        <div class="logo">
+          <img src="../images/tim-logo.png?v=2" alt="Tim Bomboir | Boyes Group Realty" class="logo-img">
+        </div>
+        <p class="footer-brokerage">Boyes Group Realty</p>
+        <p>714 Duchess Street<br>Saskatoon, SK<br>S7K 0R3</p>
+      </div>
+      <div class="footer-col footer-contact">
+        <p><span class="contact-label">Phone</span><a href="tel:3066219030">306-621-9030</a></p>
+        <p><span class="contact-label">Email</span><a href="mailto:tim@timbomboir.ca">tim@timbomboir.ca</a></p>
+      </div>
+      <div class="footer-col footer-quote">
+        <p><em>"Knowledge is power — especially when it comes to your home's value."</em></p>
+        <p><strong>— Tim Bomboir</strong></p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 Tim Bomboir | Boyes Group Realty &nbsp;·&nbsp; <a href="../privacy/">Privacy Policy</a></p>
+    </div>
+  </footer>
+
+  <script>
+    // ===== FORM SUBMIT =====
+    document.getElementById('intakeForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      // Honeypot check
+      if (document.getElementById('hp').value !== '') return;
+
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
+
+      const f = e.target;
+
+      const data = {
+        form_source: 'buyer-intake',
+        website:     '',
+        name:        f.buyer1.value.trim(),
+        buyer2:      f.buyer2.value.trim(),
+        email:       f.email.value.trim(),
+        phone:       f.phone.value.trim(),
+        lender:      f.lender.value.trim(),
+        preapproval: f.preapproval.value,
+        possession:  f.possession.value.trim(),
+        flexibility: f.flexibility.value.trim(),
+        other:       f.other.value.trim()
+      };
+
+      fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+        .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(() => showThankYou())
+        .catch(err => {
+          console.error('Send error:', err);
+          showThankYou();
+          const status = document.getElementById('formStatus');
+          status.className = 'form-status error';
+          status.textContent = 'Note: there was a delivery issue. Please also email tim@timbomboir.ca directly to confirm.';
+        });
+    });
+
+    function showThankYou() {
+      document.getElementById('intakeForm').style.display = 'none';
+      document.querySelector('.intake-intro').style.display = 'none';
+      document.querySelector('.form-section-header').style.display = 'none';
+      document.querySelector('.info-card').style.display = 'none';
+      document.querySelector('.intake-closing').style.display = 'none';
+      document.querySelector('.submit-area').style.display = 'none';
+      document.getElementById('thankYou').classList.add('active');
+    }
+
+    // ===== MOBILE NAV =====
+    document.querySelector('.mobile-menu-btn').addEventListener('click', () => {
+      document.querySelector('.nav').classList.toggle('active');
+    });
+    document.querySelectorAll('.nav a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.querySelector('.nav').classList.remove('active');
+      });
+    });
+  </script>
+
+
+<!-- ============================================================
+     Tim Bomboir contact widget
+     Paste this whole block just before </body> on every page.
+     To change colours, edit the two values under :root below.
+     ============================================================ -->
+<style>
+  :root {
+    --tb-widget-color: #e8632b;   /* brand orange */
+    --tb-widget-text: #ffffff;    /* text/icon colour on the button */
+  }
+  .tb-cw { position: fixed; right: 20px; bottom: 20px; z-index: 9999; font-family: inherit; }
+  .tb-cw__btn {
+    width: 60px; height: 60px; border-radius: 50%; border: none; cursor: pointer;
+    background: var(--tb-widget-color); color: #141414;
+    box-shadow: 0 4px 14px rgba(0,0,0,.25);
+    display: flex; align-items: center; justify-content: center;
+    transition: transform .15s ease;
+  }
+  .tb-cw__btn:hover { transform: scale(1.06); }
+  .tb-cw__btn:focus-visible { outline: 3px solid #f2b705; outline-offset: 3px; }
+  .tb-cw__btn svg { width: 28px; height: 28px; }
+  .tb-cw__btn { padding: 0; overflow: hidden; border: 3px solid var(--tb-widget-color); }
+  .tb-cw__btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tb-cw__btn svg { display: none; }
+  .tb-cw__btn.no-photo svg { display: block; }
+  .tb-cw__head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .tb-cw__head img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+  .tb-cw__head h2 { margin: 0; }
+  .tb-cw__head span { font-size: 13px; color: #666; }
+  .tb-cw__panel {
+    position: absolute; right: 0; bottom: 74px; width: 290px; max-width: calc(100vw - 40px);
+    background: #fff; color: #222; border-radius: 12px; padding: 18px;
+    box-shadow: 0 8px 28px rgba(0,0,0,.2);
+    opacity: 0; transform: translateY(10px); pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease;
+  }
+  .tb-cw.is-open .tb-cw__panel { opacity: 1; transform: translateY(0); pointer-events: auto; }
+  .tb-cw__panel h2 { margin: 0 0 4px; font-size: 18px; line-height: 1.3; }
+  .tb-cw__panel p { margin: 0 0 14px; font-size: 14px; line-height: 1.45; color: #555; }
+  .tb-cw__link {
+    display: block; padding: 10px 12px; margin-bottom: 8px; border-radius: 8px;
+    border: 1px solid #e3e3e3; text-decoration: none; color: #222; font-size: 15px;
+  }
+  .tb-cw__link:hover, .tb-cw__link:focus-visible { border-color: var(--tb-widget-color); background: #fdf1eb; }
+  .tb-cw__link--primary { background: var(--tb-widget-color); color: #141414; border-color: var(--tb-widget-color); text-align: center; margin: 12px 0 0; }
+  .tb-cw__link--primary:hover, .tb-cw__link--primary:focus-visible { background: var(--tb-widget-color); opacity: .9; }
+  @media (max-width: 480px) { .tb-cw { right: 14px; bottom: 14px; } }
+  @media print { .tb-cw { display: none; } }
+</style>
+
+<div class="tb-cw" id="tbContactWidget">
+  <div class="tb-cw__panel" id="tbContactPanel" role="dialog" aria-label="Contact Tim" aria-hidden="true">
+    <div class="tb-cw__head">
+      <!-- Change src to the path of your headshot -->
+      <img src="/images/tim-hero.jpeg" alt="Tim Bomboir" onerror="this.style.display='none'">
+      <div>
+        <h2>Have a question?</h2>
+        <span>Tim Bomboir, REALTOR®</span>
+      </div>
+    </div>
+    <p>Reach me directly. No pitch, just the plan.</p>
+    <a class="tb-cw__link" href="tel:+13066219030">📞 Call 306-621-9030</a>
+    <a class="tb-cw__link" href="sms:+13066219030">💬 Text me</a>
+    <a class="tb-cw__link" href="mailto:tim@timbomboir.ca">✉️ tim@timbomboir.ca</a>
+    <!-- Point this at your contact page or form section -->
+    <a class="tb-cw__link tb-cw__link--primary" href="/contact.html">Send me a message</a>
+  </div>
+  <button class="tb-cw__btn" id="tbContactBtn" aria-controls="tbContactPanel" aria-expanded="false" aria-label="Open contact options">
+    <!-- Same headshot path as above. If it can't load, the chat icon shows instead. -->
+    <img src="/images/tim-hero.jpeg" alt="" onerror="this.remove(); document.getElementById('tbContactBtn').classList.add('no-photo');">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+    </svg>
+  </button>
+</div>
+
+<script>
+  (function () {
+    var wrap = document.getElementById('tbContactWidget');
+    var btn = document.getElementById('tbContactBtn');
+    var panel = document.getElementById('tbContactPanel');
+    function setOpen(open) {
+      wrap.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', open);
+      btn.setAttribute('aria-label', open ? 'Close contact options' : 'Open contact options');
+      panel.setAttribute('aria-hidden', !open);
+    }
+    btn.addEventListener('click', function () { setOpen(!wrap.classList.contains('is-open')); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', function (e) { if (!wrap.contains(e.target)) setOpen(false); });
+
+    // Auto-open once per visit after the visitor starts scrolling (not on form pages)
+    var KEY = 'tbWidgetSeen';
+    var seen = false;
+    try { seen = sessionStorage.getItem(KEY) === '1'; } catch (e) {}
+    btn.addEventListener('click', function () { try { sessionStorage.setItem(KEY, '1'); } catch (e) {} seen = true; });
+    if (!seen && !/contact|buyerintake|buyerquiz/.test(location.pathname)) {
+      var onScroll = function () {
+        if (window.scrollY > 300) {
+          window.removeEventListener('scroll', onScroll);
+          if (seen) return;
+          seen = true;
+          try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+          setOpen(true);
+        }
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+    }
+  })();
+</script>
+
+</body>
+</html>

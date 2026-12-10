@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog | Tim Bomboir — Saskatoon Realtor</title>
+  <meta name="description" content="Straight talk on Saskatoon real estate from Realtor Tim Bomboir. Honest advice for buyers, sellers, and homeowners — no jargon, no sales pitch.">
+  <link rel="stylesheet" href="/legacy.css?v=8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400..800;1,400..800&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&display=swap" rel="stylesheet">
+  <style>
+    .page-hero {
+      padding: 160px 0 72px;
+      background: var(--dark);
+      text-align: center;
+    }
+
+    .page-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 16px;
+    }
+
+    .page-hero h1 {
+      font-family: var(--font-heading); letter-spacing: -0.02em;
+      font-size: 2.392rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .page-hero h1 em { font-style: italic; }
+
+    .page-hero .subtitle {
+      color: var(--text-gray);
+      font-size: 1rem;
+      max-width: 520px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    /* ===== BLOG GRID ===== */
+    .blog-section {
+      padding: 80px 0 100px;
+      background: var(--darker);
+      border-top: 1px solid #2a2a2a;
+    }
+
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    /* Centre a lone orphan card in the middle column */
+    .blog-grid .post-card:last-child:nth-child(3n+1) {
+      grid-column: 2 / 3;
+    }
+
+    .post-card {
+      background: var(--card-bg);
+      border: 1px solid #333;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .post-card:hover {
+      border-color: #555;
+      transform: translateY(-3px);
+    }
+
+    .post-card-image {
+      height: 190px;
+      background: linear-gradient(135deg, #1a1a1a 0%, #252525 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .post-card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .post-card-image .post-category {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+    }
+
+    .post-category {
+      display: inline-block;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: var(--orange);
+      color: #141414;
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+
+    .post-card-body {
+      padding: 24px 24px 28px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .post-meta {
+      font-size: 0.8125rem;
+      color: #555;
+      margin-bottom: 10px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .post-meta .dot {
+      width: 3px;
+      height: 3px;
+      background: #444;
+      border-radius: 50%;
+    }
+
+    .post-card-body h2 {
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      font-weight: 600;
+      line-height: 1.35;
+      margin-bottom: 12px;
+      color: var(--white);
+    }
+
+    .post-card-body p {
+      font-size: 1rem;
+      color: var(--text-gray);
+      line-height: 1.7;
+      flex: 1;
+      margin-bottom: 20px;
+    }
+
+    .post-read-more {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--orange);
+      transition: color 0.2s;
+      align-self: flex-start;
+    }
+
+    .post-read-more:hover {
+      color: var(--orange-hover);
+    }
+
+    /* placeholder icon for cards without image */
+    .post-card-image .placeholder-icon {
+      opacity: 0.12;
+    }
+
+    /* ===== SEARCH ===== */
+    .blog-search-wrap {
+      max-width: 480px;
+      margin: 0 auto 48px;
+      position: relative;
+    }
+
+    .blog-search-input {
+      width: 100%;
+      background: var(--card-bg);
+      border: 1px solid #333;
+      border-radius: 8px;
+      padding: 13px 48px 13px 18px;
+      color: var(--white);
+      font-size: 1rem;
+      font-family: inherit;
+      transition: border-color 0.2s;
+      outline: none;
+      box-sizing: border-box;
+    }
+
+    .blog-search-input::placeholder { color: #555; }
+    .blog-search-input:focus { border-color: var(--orange); }
+
+    .blog-search-icon {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #555;
+      pointer-events: none;
+    }
+
+    .blog-no-results {
+      display: none;
+      text-align: center;
+      padding: 60px 0;
+      color: #555;
+      font-size: 1rem;
+      grid-column: 1 / -1;
+    }
+
+    .blog-no-results strong {
+      display: block;
+      font-family: var(--font-heading);
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #444;
+      margin-bottom: 8px;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .blog-grid { grid-template-columns: repeat(2, 1fr); }
+      /* On tablet, reset orphan rule so it doesn't misfire in 2-col */
+      .blog-grid .post-card:last-child:nth-child(3n+1) { grid-column: auto; }
+    }
+
+    @media (max-width: 600px) {
+      .blog-grid { grid-template-columns: 1fr; }
+      .page-hero h1 { font-size: 1.9rem; }
+    }
+  </style>
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '213296378454611');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=213296378454611&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container header-inner">
+      <div class="logo">
+        <a href="index.html">
+          <img src="images/tim-logo.png?v=2" alt="Tim Bomboir | Boyes Group Realty" class="logo-img">
+        </a>
+      </div>
+      <nav class="nav">
+        <a href="about.html">ABOUT</a>
+        <a href="faq.html">FAQ</a>
+        <a href="blog.html" class="nav-active">BLOG</a>
+        <a href="contact.html">CONTACT</a>
+        <a href="contact.html" class="nav-cta">WORK WITH ME ▸</a>
+      </nav>
+      <button class="mobile-menu-btn" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="page-hero">
+    <p class="page-label">Saskatoon Real Estate</p>
+    <h1>Straight Talk.<br><em>No Jargon.</em></h1>
+    <p class="subtitle">Real advice for Saskatoon buyers, sellers, and homeowners — from someone who's been on both sides of the table.</p>
+  </section>
+
+  <!-- BLOG GRID -->
+  <section class="blog-section">
+    <div class="container">
+      <div class="blog-search-wrap">
+        <input
+          type="search"
+          id="blog-search"
+          class="blog-search-input"
+          placeholder="Search by topic, neighbourhood, or keyword…"
+          autocomplete="off"
+          spellcheck="false"
+        >
+        <svg class="blog-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+      </div>
+
+      <div class="blog-grid" id="blog-grid">
+
+        <!-- POST 12 — newest first -->
+        <a href="blog/saskatoon-real-estate-market-october-2026.html" class="post-card">
+          <div class="post-card-image">
+            <img src="images/saskatoon-october-2026.png" alt="Saskatoon Has Room to Breathe: October 2026 market update">
+            <span class="post-category">Market Update</span>
+          </div>
+          <div class="post-card-body">
+            <div class="post-meta">
+              <span>November 2026</span>
+              <span class="dot"></span>
+              <span>5 min read</span>
+            </div>
+            <h2>Saskatoon Real Estate Market Update: October 2026</h2>
+            <p>1,004 homes for sale, up 12%, with a benchmark price of $431,700. Saskatoon has a little breathing room this winter. Here's what it means for buyers and sellers.</p>
+            <span class="post-read-more">Read More →</span>
+          </div>
+        </a>
+
+        <!-- POST 11 — newest first -->
+        <a href="blog/saskatoon-market-september-2026.html" class="post-card">
+          <div class="post-card-image">
+            <svg class="placeholder-icon" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="20" x2="18" y2="10"/>
+              <line x1="12" y1="20" x2="12" y2="4"/>
+              <line x1="6" y1="20" x2="6" y2="14"/>
+            </svg>
+            <span class="post-category">Market Update</span>
+          </div>
+          <div class="post-card-body">
+            <div class="post-meta">
+              <span>October 2026</span>
+              <span class="dot"></span>
+              <span>5 min read</span>
+            </div>
+            <h2>More Homes to Choose From. Fewer Buyers Buying.</h2>
+            <p>1,053 homes for sale, one sale for every two new listings, and prices slipping under list on average. Here's what Saskatoon's September 2026 numbers mean for buyers and sellers.</p>
+            <span class="post-read-more">Read More →</span>
+          </div>
+        </a>
+
+        <!-- POST 10 — newest first -->
+        <a href="blog/saskatoon-market-june-2026.html" class="post-card">
+          <div class="post-card-image">
+            <img src="images/June-2026-SASKATOON.png" alt="Saskatoon real estate June 2026 market report">
+            <span class="post-category">Market Update</span>
+          </div>
+          <div class="post-card-body">
+            <div class="post-meta">
+              <span>July 2026</span>
+              <span class="dot"></span>
+              <span>5 min read</span>
+            </div>
+            <h2>Sellers Finally Showed Up. Buyers Absorbed Almost All of It.</h2>
+            <p>920 listings in June. 589 sold. The city finished the month with 919 homes for sale — 43% below the ten-year average. Here's what the June 2026 numbers actually say.</p>
+            <span class="post-read-more">Read More →</span>
+          </div>
+        </a>
+
+        <!-- POST 9 — newest first -->
+        <a href="blog/saskatoon-buyer-seasonality-2026.html" class="post-card">
+          <div class="post-card-image">
+            <img src="images/SaskatoonHomePrices.png" alt="Saskatoon home price seasonality chart">
+            <span class="post-category">Buying</span>
+          </div>
+          <div class="post-card-body">
+            <div class="post-meta">
+              <span>June 2026</span>
+              <span class="dot"></span>
+              <span>4 min read</span>
+            </div>
+            <h2>When Are Saskatoon Home Prices Lowest? A Look at 5 Years of Data</h2>
+            <p>January averages $16,600 below the annual price. June peaks $16,200 above it. Five years of MLS data shows a consistent seasonal pattern — and a $58,541 spread within a single year.</p>
+            <span class="post-read-more">Read More →</span>
+          </div>
+        </a>
+
+        <!-- POST 8 — newest first -->
+        <a href="blog/saskatoon-market-april-2026.html" class="post-card">
+          <div class="post-card-image">
+            <svg class="placeholder-icon" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="20" x2="18" y2="10"/>
+              <line x1="12" y1="20" x2="12" y2="4"/>
+              <line x1="6" y1="20" x2="6" y2="14"/>
+            </svg>
+            <span class="post-category">Market Update</span>
+          </div>
+          <div class="post-card-body">
+            <div class="post-meta">
+              <span>May 2026</span>
+              <span class="dot"></span>
+              <span>5 min read</span>
+            </div>
+            <h2>Saskatoon Real Estate: April 2026 Market Update</h2>
+            <p>450 sales, a $433,200 benchmark, and only ~503 truly active listings. Every segment posted price gains — here's the full breakdown by property type and what it means for you.</p>
+            <span class="post-read-more">Read More →</span>
+          </div>
+        </a>
+
+        <!-- POST 7 — newest first -->
+        <a href="blog/what-to-look-for-in-a-realtor.html" class="post-card">
+          <div class="post-card-image">
+            <svg class="placeholder-icon" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+            <span class="post-category">Advice</span>
+          </div>
+          <div class="post-card-body">
+            <div class="post-meta">
+              <span>May 2026</span>
+              <span class="dot"></span>
+              <span>3 min read</span>
+            </div>
+            <h2>What to Actually Look For in a REALTOR®</h2>
+            <p>Skip the generic scoring matrices. Here's what actually separates a good agent from one who just gets homes listed — and the six questions worth asking before you commit.</p>
+            <span class="post-read-more">Read More →</span>
+          </div>
+        </a>
+
+        <!-- POST 6 — newest first -->
+        <a href="blog/saskatoon-weekly-update-april-5-2026.html" class="post-card">
+          <div class="post-card-image">
+            <svg class="placeholder-icon" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+              <line x1="16" y1="2" x2="16" y2="6"/>
+              <line x1="8" y1="2" x2="8" y2="6"/>
+              <line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+            <span class="post-category">Market Update</span>
+          </div>
+          <div class="post-card-body">
+            <div class="post-meta">
+              <span>April 2026</span>
+              <span class="dot"></span>
+              <span>4 min read</span>
+            </div>
+            <h2>Saskatoon Weekly Market Update: Week Ending April 5, 2026</h2>
+            <p>94 new listings. 195 total sales. 38% of firm solds went over asking — with one Montgomery Place home closing $120,100 above list. Here's the full breakdown by neighbourhood and property type.</p>
+            <span class="post-read-more">Read More →</span>
+          </div>
+        </a>
+
+        <!-- POST 5 — newest first -->
+        <a href="blog/saskatoon-market-march-2026.html" class="post-card">
+          <div class="post-card-image">
+            <svg class="placeholder-icon" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="8" x2="12" y2="12"/>
+              <line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+            <span class="post-category">Market Update</span>
+          </div>
+          <div class="post-card-body">
+            <div class="post-meta">
+              <span>April 2026</span>
+              <span class="dot"></span>
+              <span>5 min read</span>
+            </div>
+            <h2>5 Things That Surprised Me in Saskatoon's March 2026 Market Data</h2>
+            <p>Blairmore had zero listings. Brighton hit 43 sales. Avalon has 0.50 months of supply. The market is not moving as one — here's the neighbourhood breakdown.</p>
+            <span class="post-read-more">Read More →</span>
+          </div>
+        </a>
+
+        <!-- POST 4 — newest first -->
+        <a href="blog/saskatoon-market-february-2026.html" class="post-card">
+          <div class="post-card-image">
+            <svg class="placeholder-icon" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="20" x2="18" y2="10"/>
+              <line x1="12" y1="20" x2="12" y2="4"/>
+              <line x1="6" y1="20" x2="6" y2="14"/>
+            </svg>
+            <span class="post-category">Market Update</span>
+          </div>
+          <div class="post-card-body">
+            <div class="post-meta">
+              <span>February 2026</span>
+              <span class="dot"></span>
+              <span>5 min read</span>
+            </div>
+            <h2>The Bridge City Squeeze</h2>
+            <p>614 listings, 164 already under contract, benchmark up 4.7% year over year. Here's what February's numbers actually say — and what to do with that information.</p>
+            <span class="post-read-more">Read More →</span>
+          </div>
+        </a>
+
+        <!-- POST 1 -->
+        <a href="blog/saskatoon-sellers-pricing-mistakes.html" class="post-card">
+          <div class="post-card-image">
+            <svg class="placeholder-icon" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+              <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+            <span class="post-category">Selling</span>
+          </div>
+          <div class="post-card-body">
+            <div class="post-meta">
+              <span>May 2025</span>
+              <span class="dot"></span>
+              <span>5 min read</span>
+            </div>
+            <h2>5 Things Saskatoon Sellers Get Wrong About Pricing</h2>
+            <p>Overpricing feels safe. It isn't. Here's what I see sellers do every single spring — and how to avoid the most expensive mistakes before you list.</p>
+            <span class="post-read-more">Read More →</span>
+          </div>
+        </a>
+
+        <!-- POST 2 -->
+        <a href="blog/saskatoon-fixer-upper-worth-it.html" class="post-card">
+          <div class="post-card-image">
+            <img src="images/saskatoon-fixer-upper-worth-it.png" alt="Is a fixer-upper worth it in Saskatoon?">
+            <span class="post-category">Buying</span>
+          </div>
+          <div class="post-card-body">
+            <div class="post-meta">
+              <span>October 2025</span>
+              <span class="dot"></span>
+              <span>7 min read</span>
+            </div>
+            <h2>Is a Fixer-Upper Worth It in Saskatoon?</h2>
+            <p>Lower price, more risk. Here's how to figure out if a fixer-upper is a smart entry into the market — or a costly lesson — before you sign anything.</p>
+            <span class="post-read-more">Read More →</span>
+          </div>
+        </a>
+
+        <!-- POST 3 -->
+        <a href="blog/saskatoon-seller-checklist.html" class="post-card">
+          <div class="post-card-image">
+            <svg class="placeholder-icon" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 11l3 3L22 4"/>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+            </svg>
+            <span class="post-category">Selling</span>
+          </div>
+          <div class="post-card-body">
+            <div class="post-meta">
+              <span>November 2025</span>
+              <span class="dot"></span>
+              <span>4 min read</span>
+            </div>
+            <h2>Sell Your Saskatoon Home Faster: A 6-Step Checklist That Actually Works</h2>
+            <p>Most sellers want two things: a smooth process and a strong price. A little preparation up front does most of the heavy lifting. Here's the checklist.</p>
+            <span class="post-read-more">Read More →</span>
+          </div>
+        </a>
+
+        <div class="blog-no-results" id="blog-no-results">
+          <strong>No posts found</strong>
+          Try a different keyword — or <a href="#" id="search-clear" style="color: var(--orange);">clear the search</a>.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-col footer-brand">
+        <div class="logo">
+          <img src="images/tim-logo.png?v=2" alt="Tim Bomboir | Boyes Group Realty" class="logo-img">
+        </div>
+        <p class="footer-brokerage">Boyes Group Realty</p>
+        <p>714 Duchess Street<br>Saskatoon, SK<br>S7K 0R3</p>
+      </div>
+      <div class="footer-col footer-contact">
+        <p><span class="contact-label">Phone</span><a href="tel:3066219030">306-621-9030</a></p>
+        <p><span class="contact-label">Email</span><a href="mailto:tim@timbomboir.ca">tim@timbomboir.ca</a></p>
+      </div>
+      <div class="footer-col footer-quote">
+        <p><em>"Knowledge is power — especially when it comes to your home's value."</em></p>
+        <p><strong>— Tim Bomboir</strong></p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2025 Tim Bomboir | Boyes Group Realty &nbsp;·&nbsp; <a href="privacy/">Privacy Policy</a></p>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile nav
+    document.querySelector('.mobile-menu-btn').addEventListener('click', () => {
+      document.querySelector('.nav').classList.toggle('active');
+    });
+    document.querySelectorAll('.nav a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.querySelector('.nav').classList.remove('active');
+      });
+    });
+
+    // Blog search filter
+    const searchInput = document.getElementById('blog-search');
+    const noResults   = document.getElementById('blog-no-results');
+    const clearLink   = document.getElementById('search-clear');
+    const cards       = document.querySelectorAll('#blog-grid .post-card');
+
+    function filterCards() {
+      const query = searchInput.value.toLowerCase().trim();
+      let visible = 0;
+
+      cards.forEach(card => {
+        const title    = card.querySelector('h2')             ? card.querySelector('h2').textContent.toLowerCase()             : '';
+        const excerpt  = card.querySelector('.post-card-body > p') ? card.querySelector('.post-card-body > p').textContent.toLowerCase() : '';
+        const category = card.querySelector('.post-category') ? card.querySelector('.post-category').textContent.toLowerCase() : '';
+
+        const match = !query || title.includes(query) || excerpt.includes(query) || category.includes(query);
+        card.style.display = match ? '' : 'none';
+        if (match) visible++;
+      });
+
+      noResults.style.display = visible === 0 ? 'block' : 'none';
+    }
+
+    searchInput.addEventListener('input', filterCards);
+
+    clearLink.addEventListener('click', e => {
+      e.preventDefault();
+      searchInput.value = '';
+      filterCards();
+      searchInput.focus();
+    });
+  </script>
+
+
+<!-- ============================================================
+     Tim Bomboir contact widget
+     Paste this whole block just before </body> on every page.
+     To change colours, edit the two values under :root below.
+     ============================================================ -->
+<style>
+  :root {
+    --tb-widget-color: #e8632b;   /* brand orange */
+    --tb-widget-text: #ffffff;    /* text/icon colour on the button */
+  }
+  .tb-cw { position: fixed; right: 20px; bottom: 20px; z-index: 9999; font-family: inherit; }
+  .tb-cw__btn {
+    width: 60px; height: 60px; border-radius: 50%; border: none; cursor: pointer;
+    background: var(--tb-widget-color); color: #141414;
+    box-shadow: 0 4px 14px rgba(0,0,0,.25);
+    display: flex; align-items: center; justify-content: center;
+    transition: transform .15s ease;
+  }
+  .tb-cw__btn:hover { transform: scale(1.06); }
+  .tb-cw__btn:focus-visible { outline: 3px solid #f2b705; outline-offset: 3px; }
+  .tb-cw__btn svg { width: 28px; height: 28px; }
+  .tb-cw__btn { padding: 0; overflow: hidden; border: 3px solid var(--tb-widget-color); }
+  .tb-cw__btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tb-cw__btn svg { display: none; }
+  .tb-cw__btn.no-photo svg { display: block; }
+  .tb-cw__head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .tb-cw__head img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+  .tb-cw__head h2 { margin: 0; }
+  .tb-cw__head span { font-size: 13px; color: #666; }
+  .tb-cw__panel {
+    position: absolute; right: 0; bottom: 74px; width: 290px; max-width: calc(100vw - 40px);
+    background: #fff; color: #222; border-radius: 12px; padding: 18px;
+    box-shadow: 0 8px 28px rgba(0,0,0,.2);
+    opacity: 0; transform: translateY(10px); pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease;
+  }
+  .tb-cw.is-open .tb-cw__panel { opacity: 1; transform: translateY(0); pointer-events: auto; }
+  .tb-cw__panel h2 { margin: 0 0 4px; font-size: 18px; line-height: 1.3; }
+  .tb-cw__panel p { margin: 0 0 14px; font-size: 14px; line-height: 1.45; color: #555; }
+  .tb-cw__link {
+    display: block; padding: 10px 12px; margin-bottom: 8px; border-radius: 8px;
+    border: 1px solid #e3e3e3; text-decoration: none; color: #222; font-size: 15px;
+  }
+  .tb-cw__link:hover, .tb-cw__link:focus-visible { border-color: var(--tb-widget-color); background: #fdf1eb; }
+  .tb-cw__link--primary { background: var(--tb-widget-color); color: #141414; border-color: var(--tb-widget-color); text-align: center; margin: 12px 0 0; }
+  .tb-cw__link--primary:hover, .tb-cw__link--primary:focus-visible { background: var(--tb-widget-color); opacity: .9; }
+  @media (max-width: 480px) { .tb-cw { right: 14px; bottom: 14px; } }
+  @media print { .tb-cw { display: none; } }
+</style>
+
+<div class="tb-cw" id="tbContactWidget">
+  <div class="tb-cw__panel" id="tbContactPanel" role="dialog" aria-label="Contact Tim" aria-hidden="true">
+    <div class="tb-cw__head">
+      <!-- Change src to the path of your headshot -->
+      <img src="/images/tim-hero.jpeg" alt="Tim Bomboir" onerror="this.style.display='none'">
+      <div>
+        <h2>Have a question?</h2>
+        <span>Tim Bomboir, REALTOR®</span>
+      </div>
+    </div>
+    <p>Reach me directly. No pitch, just the plan.</p>
+    <a class="tb-cw__link" href="tel:+13066219030">📞 Call 306-621-9030</a>
+    <a class="tb-cw__link" href="sms:+13066219030">💬 Text me</a>
+    <a class="tb-cw__link" href="mailto:tim@timbomboir.ca">✉️ tim@timbomboir.ca</a>
+    <!-- Point this at your contact page or form section -->
+    <a class="tb-cw__link tb-cw__link--primary" href="/contact.html">Send me a message</a>
+  </div>
+  <button class="tb-cw__btn" id="tbContactBtn" aria-controls="tbContactPanel" aria-expanded="false" aria-label="Open contact options">
+    <!-- Same headshot path as above. If it can't load, the chat icon shows instead. -->
+    <img src="/images/tim-hero.jpeg" alt="" onerror="this.remove(); document.getElementById('tbContactBtn').classList.add('no-photo');">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+    </svg>
+  </button>
+</div>
+
+<script>
+  (function () {
+    var wrap = document.getElementById('tbContactWidget');
+    var btn = document.getElementById('tbContactBtn');
+    var panel = document.getElementById('tbContactPanel');
+    function setOpen(open) {
+      wrap.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', open);
+      btn.setAttribute('aria-label', open ? 'Close contact options' : 'Open contact options');
+      panel.setAttribute('aria-hidden', !open);
+    }
+    btn.addEventListener('click', function () { setOpen(!wrap.classList.contains('is-open')); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', function (e) { if (!wrap.contains(e.target)) setOpen(false); });
+
+    // Auto-open once per visit after the visitor starts scrolling (not on form pages)
+    var KEY = 'tbWidgetSeen';
+    var seen = false;
+    try { seen = sessionStorage.getItem(KEY) === '1'; } catch (e) {}
+    btn.addEventListener('click', function () { try { sessionStorage.setItem(KEY, '1'); } catch (e) {} seen = true; });
+    if (!seen && !/contact|buyerintake|buyerquiz/.test(location.pathname)) {
+      var onScroll = function () {
+        if (window.scrollY > 300) {
+          window.removeEventListener('scroll', onScroll);
+          if (seen) return;
+          seen = true;
+          try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+          setOpen(true);
+        }
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+    }
+  })();
+</script>
+
+</body>
+</html>

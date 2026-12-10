@@ -1,17 +1,52 @@
 {
   "buildCommand": "node build.mjs",
   "outputDirectory": "dist",
-  "cleanUrls": true,
+  "cleanUrls": false,
   "redirects": [
-    { "source": "/index.html", "destination": "/", "permanent": true },
-    { "source": "/about.html", "destination": "/#about", "permanent": true },
-    { "source": "/about", "destination": "/#about", "permanent": true },
-    { "source": "/faq.html", "destination": "/#faq", "permanent": true },
-    { "source": "/faq", "destination": "/#faq", "permanent": true },
-    { "source": "/contact.html", "destination": "/#get-the-plan", "permanent": true },
-    { "source": "/contact", "destination": "/#get-the-plan", "permanent": true },
-    { "source": "/privacy/", "destination": "/privacy", "permanent": true },
-    { "source": "/buyerquiz", "destination": "https://buyerreadiness.tbomboir.workers.dev/", "permanent": false },
-    { "source": "/buyerquiz/", "destination": "https://buyerreadiness.tbomboir.workers.dev/", "permanent": false }
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/about.html",
+      "destination": "/#about",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/#about",
+      "permanent": true
+    },
+    {
+      "source": "/faq.html",
+      "destination": "/#faq",
+      "permanent": true
+    },
+    {
+      "source": "/faq",
+      "destination": "/#faq",
+      "permanent": true
+    },
+    {
+      "source": "/contact.html",
+      "destination": "/#get-the-plan",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/#get-the-plan",
+      "permanent": true
+    },
+    {
+      "source": "/buyerquiz",
+      "destination": "https://buyerreadiness.tbomboir.workers.dev/",
+      "permanent": false
+    },
+    {
+      "source": "/buyerquiz/",
+      "destination": "https://buyerreadiness.tbomboir.workers.dev/",
+      "permanent": false
+    }
   ]
 }

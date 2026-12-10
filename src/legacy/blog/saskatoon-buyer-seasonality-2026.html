@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>When Are Saskatoon Home Prices Lowest? | Tim Bomboir — Saskatoon Realtor</title>
+  <meta name="description" content="Five years of Saskatoon MLS data shows a consistent seasonal pattern. January averages $16,600 below the annual price — and June is $16,200 above. Here's what that actually means for buyers.">
+  <link rel="stylesheet" href="/legacy.css?v=8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400..800;1,400..800&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&display=swap" rel="stylesheet">
+  <style>
+
+    /* ===== POST HERO ===== */
+    .post-hero {
+      padding: 140px 0 60px;
+      background: var(--dark);
+      text-align: center;
+    }
+
+    .post-category-label {
+      display: inline-block;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      background: var(--orange);
+      color: #141414;
+      padding: 4px 12px;
+      border-radius: 4px;
+      margin-bottom: 20px;
+    }
+
+    .post-hero h1 {
+      font-family: var(--font-heading); letter-spacing: -0.02em;
+      font-size: 2.116rem;
+      font-weight: 700;
+      line-height: 1.25;
+      max-width: 720px;
+      margin: 0 auto 20px;
+    }
+
+    .post-meta {
+      font-size: 0.8125rem;
+      color: #555;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .post-meta .dot {
+      width: 3px;
+      height: 3px;
+      background: #444;
+      border-radius: 50%;
+    }
+
+    /* ===== POST BODY ===== */
+    .post-section {
+      padding: 72px 0 100px;
+      background: var(--darker);
+      border-top: 1px solid #2a2a2a;
+    }
+
+    .post-body {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .post-body p {
+      font-size: 1.0625rem;
+      color: var(--text-gray);
+      line-height: 1.85;
+      margin-bottom: 22px;
+    }
+
+    .post-body h2 {
+      font-family: var(--font-heading);
+      font-size: 1.334rem;
+      font-weight: 600;
+      color: var(--white);
+      margin: 52px 0 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #2a2a2a;
+    }
+
+    .post-body h2:first-of-type { margin-top: 0; }
+
+    /* ===== MONTH GRID ===== */
+    .month-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 28px 0 32px;
+    }
+
+    .month-card {
+      background: var(--card-bg);
+      border: 1px solid #3a3a3a;
+      border-radius: 8px;
+      padding: 14px 10px;
+      text-align: center;
+      position: relative;
+    }
+
+    .month-card.buyer-low {
+      background: rgba(129, 199, 132, 0.07);
+      border-color: rgba(129, 199, 132, 0.25);
+    }
+
+    .month-card.buyer-slight {
+      background: rgba(129, 199, 132, 0.03);
+      border-color: rgba(129, 199, 132, 0.12);
+    }
+
+    .month-card.neutral {
+      background: var(--dark);
+      border-color: #333;
+    }
+
+    .month-card.seller-slight {
+      background: rgba(239, 154, 154, 0.03);
+      border-color: rgba(239, 154, 154, 0.12);
+    }
+
+    .month-card.seller-high {
+      background: rgba(239, 154, 154, 0.07);
+      border-color: rgba(239, 154, 154, 0.25);
+    }
+
+    .month-name {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #555;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .month-delta {
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      font-weight: 600;
+      display: block;
+      line-height: 1.2;
+    }
+
+    .month-card.buyer-low .month-delta,
+    .month-card.buyer-slight .month-delta { color: #81c784; }
+
+    .month-card.neutral .month-delta { color: #555; }
+
+    .month-card.seller-slight .month-delta,
+    .month-card.seller-high .month-delta { color: #ef9a9a; }
+
+    .month-badge {
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+
+    .month-badge.low  { background: rgba(129, 199, 132, 0.2); color: #81c784; }
+    .month-badge.high { background: rgba(239, 154, 154, 0.2); color: #ef9a9a; }
+
+    .month-grid-note {
+      font-size: 0.8125rem;
+      color: #444;
+      text-align: center;
+      margin-bottom: 32px;
+      font-style: italic;
+    }
+
+    /* ===== SPREAD CALLOUT ===== */
+    .spread-callout {
+      background: var(--dark);
+      border: 1px solid #3a3a3a;
+      border-top: 3px solid var(--orange);
+      border-radius: 10px;
+      padding: 28px 32px;
+      margin: 36px 0;
+      display: flex;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .spread-number {
+      font-family: var(--font-heading);
+      font-size: 2.208rem;
+      font-weight: 700;
+      color: var(--orange);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .spread-desc {
+      font-size: 1rem;
+      color: var(--text-gray);
+      line-height: 1.65;
+    }
+
+    .spread-desc strong {
+      color: var(--white);
+      display: block;
+      margin-bottom: 4px;
+      font-size: 1rem;
+    }
+
+    /* ===== CATCH CARDS ===== */
+    .catch-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin: 24px 0 32px;
+    }
+
+    .catch-card {
+      background: var(--dark);
+      border: 1px solid #333;
+      border-left: 3px solid #3a3a3a;
+      border-radius: 0 8px 8px 0;
+      padding: 18px 22px;
+    }
+
+    .catch-card strong {
+      display: block;
+      color: var(--white);
+      font-size: 1rem;
+      margin-bottom: 7px;
+    }
+
+    .catch-card p {
+      margin-bottom: 0;
+      font-size: 1rem;
+    }
+
+    /* ===== BUYER SCENARIOS ===== */
+    .scenario-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 24px 0 32px;
+    }
+
+    .scenario-card {
+      background: var(--dark);
+      border: 1px solid #333;
+      border-radius: 8px;
+      padding: 20px 24px;
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+    }
+
+    .scenario-tag {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--orange);
+      background: rgba(232, 99, 43, 0.1);
+      border: 1px solid rgba(232, 99, 43, 0.2);
+      padding: 3px 9px;
+      border-radius: 4px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .scenario-text {
+      font-size: 1rem;
+      color: var(--text-gray);
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    /* ===== SOURCE + SIGN-OFF ===== */
+    .post-source {
+      margin-top: 52px;
+      padding-top: 28px;
+      border-top: 1px solid #2a2a2a;
+      font-size: 0.8125rem;
+      color: #444;
+      font-style: italic;
+    }
+
+    .post-cta {
+      background: var(--dark);
+      border: 1px solid #333;
+      border-radius: 10px;
+      padding: 28px 32px;
+      margin-top: 40px;
+    }
+
+    .post-cta p {
+      margin-bottom: 16px;
+      font-size: 1rem;
+    }
+
+    .post-cta p:last-child { margin-bottom: 0; }
+
+    .post-cta a.cta-link {
+      display: inline-block;
+      padding: 11px 24px;
+      background: var(--orange);
+      color: #141414;
+      border-radius: 6px;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      transition: background 0.2s;
+    }
+
+    .post-cta a.cta-link:hover { background: var(--orange-hover); }
+
+    /* ===== BACK LINK ===== */
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9375rem;
+      color: #555;
+      margin-bottom: 48px;
+      transition: color 0.2s;
+    }
+
+    .back-link:hover { color: var(--text-gray); }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 640px) {
+      .post-hero h1 { font-size: 1.7rem; }
+      .month-grid   { grid-template-columns: repeat(3, 1fr); }
+      .spread-callout { flex-direction: column; gap: 12px; padding: 22px 20px; }
+      .spread-number  { font-size: 1.9rem; }
+    }
+
+    @media (max-width: 420px) {
+      .month-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '213296378454611');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=213296378454611&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container header-inner">
+      <div class="logo">
+        <a href="../index.html">
+          <img src="../images/tim-logo.png?v=2" alt="Tim Bomboir | Boyes Group Realty" class="logo-img">
+        </a>
+      </div>
+      <nav class="nav">
+        <a href="../about.html">ABOUT</a>
+        <a href="../faq.html">FAQ</a>
+        <a href="../blog.html" class="nav-active">BLOG</a>
+        <a href="../contact.html">CONTACT</a>
+        <a href="../contact.html" class="nav-cta">WORK WITH ME ▸</a>
+      </nav>
+      <button class="mobile-menu-btn" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="post-hero">
+    <span class="post-category-label">Buying</span>
+    <h1>When Are Saskatoon Home Prices Lowest? A Look at 5 Years of Data</h1>
+    <div class="post-meta">
+      <span>June 2026</span>
+      <span class="dot"></span>
+      <span>4 min read</span>
+      <span class="dot"></span>
+      <span>Tim Bomboir</span>
+    </div>
+  </section>
+
+  <!-- BODY -->
+  <section class="post-section">
+    <div class="container">
+      <div class="post-body">
+
+        <a href="../blog.html" class="back-link">← All posts</a>
+
+        <img src="../images/SaskatoonHomePrices.png" alt="Saskatoon home price seasonality chart" style="width:100%;border-radius:10px;border:1px solid #2a2a2a;margin-bottom:36px;display:block;">
+
+        <p>A question I get all the time from buyers, especially first-time buyers, is whether they should wait for a better season to buy. So I pulled the last five years of average sale price data for Saskatoon to see what the numbers actually say.</p>
+
+        <p>The short answer: there is a seasonal pattern, and January is usually the cheapest month of the year. The longer answer is more interesting — and the right move for any one buyer depends on what they're really trying to solve for.</p>
+
+        <h2>The pattern</h2>
+
+        <p>Here's the average gap between each month's sold prices and the annual average, across 2021 through 2025:</p>
+
+        <div class="month-grid">
+
+          <div class="month-card buyer-low" style="padding-top: 20px;">
+            <span class="month-badge low">Historically lowest</span>
+            <span class="month-name">January</span>
+            <span class="month-delta">−$16,600</span>
+          </div>
+
+          <div class="month-card buyer-low">
+            <span class="month-name">February</span>
+            <span class="month-delta">−$8,000</span>
+          </div>
+
+          <div class="month-card buyer-low">
+            <span class="month-name">March</span>
+            <span class="month-delta">−$5,800</span>
+          </div>
+
+          <div class="month-card neutral">
+            <span class="month-name">April</span>
+            <span class="month-delta">~ even</span>
+          </div>
+
+          <div class="month-card seller-high">
+            <span class="month-name">May</span>
+            <span class="month-delta">+$7,800</span>
+          </div>
+
+          <div class="month-card seller-high" style="padding-top: 20px;">
+            <span class="month-badge high">Yearly peak</span>
+            <span class="month-name">June</span>
+            <span class="month-delta">+$16,200</span>
+          </div>
+
+          <div class="month-card seller-slight">
+            <span class="month-name">Jul–Sep</span>
+            <span class="month-delta">↑ slight</span>
+          </div>
+
+          <div class="month-card buyer-slight">
+            <span class="month-name">Oct–Nov</span>
+            <span class="month-delta">↓ slight</span>
+          </div>
+
+          <div class="month-card neutral">
+            <span class="month-name">December</span>
+            <span class="month-delta">~ even</span>
+          </div>
+
+        </div>
+
+        <p class="month-grid-note">Gaps shown relative to annual average. Source: MLS average sale price data, Saskatoon, 2021–2025.</p>
+
+        <div class="spread-callout">
+          <div class="spread-number">$58,541</div>
+          <div class="spread-desc">
+            <strong>Gap between the year's low and high in 2025</strong>
+            March came in at $407,376. June peaked at $465,917. Within a single year, the spread between cheapest and most expensive month has run between 11% and 14%.
+          </div>
+        </div>
+
+        <p>January has landed in the bottom three cheapest months in four of the last five years. June has landed in the top three most expensive months in four of the last five years. The pattern is reasonably consistent, even though the exact cheapest and priciest months can shift around.</p>
+
+        <h2>Why this happens</h2>
+
+        <p>Worth being honest here. An average sale price is not the same thing as "the same house costs less in January." Part of what you're seeing is a mix effect. Higher-priced executive homes tend to come on the market and sell more often in spring and summer, which pulls the average up. Starter homes and condos make up more of the winter sales mix, which pulls the average down.</p>
+
+        <p>That doesn't mean the seasonal discount isn't real for a buyer. It just means the per-square-foot story is a bit softer than the headline number suggests.</p>
+
+        <h2>The catches</h2>
+
+        <div class="catch-list">
+          <div class="catch-card">
+            <strong>Selection is thinner in winter.</strong>
+            <p>Fewer new listings come on between November and February. If you want a specific kind of home in a specific neighbourhood, your shortlist may be shorter.</p>
+          </div>
+          <div class="catch-card">
+            <strong>The trend is doing more work than the season.</strong>
+            <p>Prices in Saskatoon have been rising 6 to 8% year over year recently. The seasonal discount in January is roughly 4% below the annual average. Waiting nine months for next January can give back the seasonal saving — and then some — if prices keep climbing.</p>
+          </div>
+          <div class="catch-card">
+            <strong>Some years break the pattern.</strong>
+            <p>In 2022 the cheapest month was October. In 2025 it was March. Consistent enough to plan around, but not absolute.</p>
+          </div>
+        </div>
+
+        <h2>What I'd tell a buyer</h2>
+
+        <div class="scenario-grid">
+          <div class="scenario-card">
+            <span class="scenario-tag">Flexible</span>
+            <p class="scenario-text">If you have flexibility on timing and you're not chasing a specific property, the <strong style="color: var(--white);">January through March window</strong> has historically given you the best price position on the average home. You'll trade some selection for some value.</p>
+          </div>
+          <div class="scenario-card">
+            <span class="scenario-tag">Found it</span>
+            <p class="scenario-text">If you've found the right home in May or June, the seasonal premium is real but usually smaller than the cost of waiting another year. The bigger lever for buyers right now is finding the right property and negotiating well — not timing the calendar.</p>
+          </div>
+          <div class="scenario-card">
+            <span class="scenario-tag">In between</span>
+            <p class="scenario-text">The data is genuinely neutral. Buy when you're ready, when the home fits, and when the financing works.</p>
+          </div>
+        </div>
+
+        <div class="post-cta">
+          <p>Want to talk through where you sit in this picture? Happy to walk through your situation, look at the months that make sense for your search, and pressure-test your timeline.</p>
+          <a href="../contact.html" class="cta-link">Get in touch →</a>
+        </div>
+
+        <p class="post-source">Source: MLS average sale price data for Saskatoon, 2021 through May 2026. Seasonal averages calculated from 2021 to 2025.</p>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-col footer-brand">
+        <div class="logo">
+          <img src="../images/tim-logo.png?v=2" alt="Tim Bomboir | Boyes Group Realty" class="logo-img">
+        </div>
+        <p class="footer-brokerage">Boyes Group Realty</p>
+        <p>714 Duchess Street<br>Saskatoon, SK<br>S7K 0R3</p>
+      </div>
+      <div class="footer-col footer-contact">
+        <p><span class="contact-label">Phone</span><a href="tel:3066219030">306-621-9030</a></p>
+        <p><span class="contact-label">Email</span><a href="mailto:tim@timbomboir.ca">tim@timbomboir.ca</a></p>
+      </div>
+      <div class="footer-col footer-quote">
+        <p><em>"Knowledge is power — especially when it comes to your home's value."</em></p>
+        <p><strong>— Tim Bomboir</strong></p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 Tim Bomboir | Boyes Group Realty &nbsp;·&nbsp; <a href="../privacy/">Privacy Policy</a></p>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelector('.mobile-menu-btn').addEventListener('click', () => {
+      document.querySelector('.nav').classList.toggle('active');
+    });
+    document.querySelectorAll('.nav a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.querySelector('.nav').classList.remove('active');
+      });
+    });
+  </script>
+
+
+<!-- ============================================================
+     Tim Bomboir contact widget
+     Paste this whole block just before </body> on every page.
+     To change colours, edit the two values under :root below.
+     ============================================================ -->
+<style>
+  :root {
+    --tb-widget-color: #e8632b;   /* brand orange */
+    --tb-widget-text: #ffffff;    /* text/icon colour on the button */
+  }
+  .tb-cw { position: fixed; right: 20px; bottom: 20px; z-index: 9999; font-family: inherit; }
+  .tb-cw__btn {
+    width: 60px; height: 60px; border-radius: 50%; border: none; cursor: pointer;
+    background: var(--tb-widget-color); color: #141414;
+    box-shadow: 0 4px 14px rgba(0,0,0,.25);
+    display: flex; align-items: center; justify-content: center;
+    transition: transform .15s ease;
+  }
+  .tb-cw__btn:hover { transform: scale(1.06); }
+  .tb-cw__btn:focus-visible { outline: 3px solid #f2b705; outline-offset: 3px; }
+  .tb-cw__btn svg { width: 28px; height: 28px; }
+  .tb-cw__btn { padding: 0; overflow: hidden; border: 3px solid var(--tb-widget-color); }
+  .tb-cw__btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tb-cw__btn svg { display: none; }
+  .tb-cw__btn.no-photo svg { display: block; }
+  .tb-cw__head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .tb-cw__head img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+  .tb-cw__head h2 { margin: 0; }
+  .tb-cw__head span { font-size: 13px; color: #666; }
+  .tb-cw__panel {
+    position: absolute; right: 0; bottom: 74px; width: 290px; max-width: calc(100vw - 40px);
+    background: #fff; color: #222; border-radius: 12px; padding: 18px;
+    box-shadow: 0 8px 28px rgba(0,0,0,.2);
+    opacity: 0; transform: translateY(10px); pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease;
+  }
+  .tb-cw.is-open .tb-cw__panel { opacity: 1; transform: translateY(0); pointer-events: auto; }
+  .tb-cw__panel h2 { margin: 0 0 4px; font-size: 18px; line-height: 1.3; }
+  .tb-cw__panel p { margin: 0 0 14px; font-size: 14px; line-height: 1.45; color: #555; }
+  .tb-cw__link {
+    display: block; padding: 10px 12px; margin-bottom: 8px; border-radius: 8px;
+    border: 1px solid #e3e3e3; text-decoration: none; color: #222; font-size: 15px;
+  }
+  .tb-cw__link:hover, .tb-cw__link:focus-visible { border-color: var(--tb-widget-color); background: #fdf1eb; }
+  .tb-cw__link--primary { background: var(--tb-widget-color); color: #141414; border-color: var(--tb-widget-color); text-align: center; margin: 12px 0 0; }
+  .tb-cw__link--primary:hover, .tb-cw__link--primary:focus-visible { background: var(--tb-widget-color); opacity: .9; }
+  @media (max-width: 480px) { .tb-cw { right: 14px; bottom: 14px; } }
+  @media print { .tb-cw { display: none; } }
+</style>
+
+<div class="tb-cw" id="tbContactWidget">
+  <div class="tb-cw__panel" id="tbContactPanel" role="dialog" aria-label="Contact Tim" aria-hidden="true">
+    <div class="tb-cw__head">
+      <!-- Change src to the path of your headshot -->
+      <img src="/images/tim-hero.jpeg" alt="Tim Bomboir" onerror="this.style.display='none'">
+      <div>
+        <h2>Have a question?</h2>
+        <span>Tim Bomboir, REALTOR®</span>
+      </div>
+    </div>
+    <p>Reach me directly. No pitch, just the plan.</p>
+    <a class="tb-cw__link" href="tel:+13066219030">📞 Call 306-621-9030</a>
+    <a class="tb-cw__link" href="sms:+13066219030">💬 Text me</a>
+    <a class="tb-cw__link" href="mailto:tim@timbomboir.ca">✉️ tim@timbomboir.ca</a>
+    <!-- Point this at your contact page or form section -->
+    <a class="tb-cw__link tb-cw__link--primary" href="/contact.html">Send me a message</a>
+  </div>
+  <button class="tb-cw__btn" id="tbContactBtn" aria-controls="tbContactPanel" aria-expanded="false" aria-label="Open contact options">
+    <!-- Same headshot path as above. If it can't load, the chat icon shows instead. -->
+    <img src="/images/tim-hero.jpeg" alt="" onerror="this.remove(); document.getElementById('tbContactBtn').classList.add('no-photo');">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+    </svg>
+  </button>
+</div>
+
+<script>
+  (function () {
+    var wrap = document.getElementById('tbContactWidget');
+    var btn = document.getElementById('tbContactBtn');
+    var panel = document.getElementById('tbContactPanel');
+    function setOpen(open) {
+      wrap.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', open);
+      btn.setAttribute('aria-label', open ? 'Close contact options' : 'Open contact options');
+      panel.setAttribute('aria-hidden', !open);
+    }
+    btn.addEventListener('click', function () { setOpen(!wrap.classList.contains('is-open')); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', function (e) { if (!wrap.contains(e.target)) setOpen(false); });
+
+    // Auto-open once per visit after the visitor starts scrolling (not on form pages)
+    var KEY = 'tbWidgetSeen';
+    var seen = false;
+    try { seen = sessionStorage.getItem(KEY) === '1'; } catch (e) {}
+    btn.addEventListener('click', function () { try { sessionStorage.setItem(KEY, '1'); } catch (e) {} seen = true; });
+    if (!seen && !/contact|buyerintake|buyerquiz/.test(location.pathname)) {
+      var onScroll = function () {
+        if (window.scrollY > 300) {
+          window.removeEventListener('scroll', onScroll);
+          if (seen) return;
+          seen = true;
+          try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+          setOpen(true);
+        }
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+    }
+  })();
+</script>
+
+</body>
+</html>

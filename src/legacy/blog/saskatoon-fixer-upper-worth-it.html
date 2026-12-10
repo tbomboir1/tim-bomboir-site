@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Is a Fixer-Upper Worth It in Saskatoon? | Tim Bomboir</title>
+  <meta name="description" content="Fixer-uppers can be a smart entry into the Saskatoon market — or a costly lesson. Here's how to tell the difference before you sign anything.">
+  <link rel="stylesheet" href="/legacy.css?v=8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400..800;1,400..800&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&display=swap" rel="stylesheet">
+  <style>
+    /* ===== POST HERO ===== */
+    .post-hero {
+      padding: 140px 0 60px;
+      background: var(--dark);
+      border-bottom: 1px solid #333;
+    }
+
+    .post-hero-inner {
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    .post-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8125rem;
+      color: #555;
+      margin-bottom: 24px;
+    }
+
+    .post-breadcrumb a {
+      color: #555;
+      transition: color 0.2s;
+    }
+
+    .post-breadcrumb a:hover { color: var(--orange); }
+
+    .post-breadcrumb span { color: #333; }
+
+    .post-category-tag {
+      display: inline-block;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: var(--orange);
+      color: #141414;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 16px;
+    }
+
+    .post-hero h1 {
+      font-family: var(--font-heading); letter-spacing: -0.02em;
+      font-size: 2.208rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .post-hero h1 em { font-style: italic; }
+
+    .post-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.9375rem;
+      color: #555;
+      flex-wrap: wrap;
+    }
+
+    .post-meta .dot {
+      width: 3px;
+      height: 3px;
+      background: #444;
+      border-radius: 50%;
+    }
+
+    .post-author {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .author-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #333;
+      flex-shrink: 0;
+    }
+
+    .author-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ===== POST BODY ===== */
+    .post-body {
+      padding: 64px 0 80px;
+      background: var(--darker);
+      border-top: 1px solid #2a2a2a;
+    }
+
+    .post-content {
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    .post-content p {
+      color: var(--text-gray);
+      font-size: 1.0625rem;
+      line-height: 1.85;
+      margin-bottom: 24px;
+    }
+
+    .post-content p strong {
+      color: var(--white);
+      font-weight: 600;
+    }
+
+    .post-content h2 {
+      font-family: var(--font-heading);
+      font-size: 1.38rem;
+      font-weight: 600;
+      color: var(--white);
+      margin: 48px 0 16px;
+      padding-top: 8px;
+    }
+
+    .post-content h3 {
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--white);
+      margin: 32px 0 12px;
+    }
+
+    .post-content ul,
+    .post-content ol {
+      padding-left: 24px;
+      margin-bottom: 24px;
+    }
+
+    .post-content li {
+      color: var(--text-gray);
+      font-size: 1.0625rem;
+      line-height: 1.8;
+      margin-bottom: 8px;
+    }
+
+    .post-content li strong {
+      color: var(--white);
+    }
+
+    .post-pull {
+      border-left: 3px solid var(--orange);
+      padding: 20px 28px;
+      margin: 40px 0;
+      background: #141414;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .post-pull p {
+      font-family: var(--font-heading);
+      font-size: 1.2rem;
+      font-style: italic;
+      color: var(--light-gray) !important;
+      margin-bottom: 0 !important;
+      line-height: 1.6;
+    }
+
+    .post-divider {
+      border: none;
+      border-top: 1px solid #222;
+      margin: 48px 0;
+    }
+
+    /* pros/cons grid */
+    .pros-cons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin: 32px 0;
+    }
+
+    .pros-cons-card {
+      background: var(--card-bg);
+      border: 1px solid #3a3a3a;
+      border-radius: 10px;
+      padding: 24px 28px;
+    }
+
+    .pros-cons-card h4 {
+      font-size: 0.875rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .pros-cons-card.pros h4 { color: #81c784; }
+    .pros-cons-card.cons h4 { color: #ef9a9a; }
+
+    .pros-cons-card ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .pros-cons-card li {
+      font-size: 1rem;
+      color: var(--text-gray);
+      margin-bottom: 8px;
+      line-height: 1.6;
+    }
+
+    /* checklist styling */
+    .checklist {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .checklist li {
+      padding-left: 28px;
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    .checklist li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--orange);
+      font-size: 0.85rem;
+      top: 2px;
+    }
+
+    /* financing cards */
+    .financing-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin: 32px 0;
+    }
+
+    .financing-card {
+      background: var(--card-bg);
+      border: 1px solid #3a3a3a;
+      border-left: 3px solid var(--orange);
+      border-radius: 0 10px 10px 0;
+      padding: 24px 28px;
+    }
+
+    .financing-card h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+
+    .financing-card p {
+      font-size: 1rem !important;
+      margin-bottom: 12px !important;
+    }
+
+    .financing-card ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .financing-card li {
+      font-size: 1rem;
+      color: var(--text-gray);
+      margin-bottom: 6px;
+      line-height: 1.6;
+    }
+
+    /* ===== AUTHOR BIO ===== */
+    .author-bio {
+      max-width: 740px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      border: 1px solid #333;
+      border-radius: 12px;
+      padding: 32px;
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+      margin-top: 56px;
+    }
+
+    .author-bio-avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #333;
+    }
+
+    .author-bio-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .author-bio-text h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--white);
+    }
+
+    .author-bio-text .author-title {
+      font-size: 0.8125rem;
+      color: var(--orange);
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+
+    .author-bio-text p {
+      font-size: 1rem;
+      color: var(--text-gray);
+      line-height: 1.65;
+      margin-bottom: 0;
+    }
+
+    /* ===== CTA ===== */
+    .post-cta {
+      padding: 72px 0;
+      background: var(--dark);
+      border-top: 3px solid var(--orange);
+      border-bottom: 3px solid var(--orange);
+      text-align: center;
+    }
+
+    .post-cta h2 {
+      font-family: var(--font-heading);
+      font-size: 1.472rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .post-cta p {
+      color: var(--text-gray);
+      margin-bottom: 28px;
+      font-size: 1rem;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .post-hero h1 { font-size: 1.7rem; }
+      .author-bio { flex-direction: column; }
+      .pros-cons { grid-template-columns: 1fr; }
+    }
+  </style>
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '213296378454611');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=213296378454611&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container header-inner">
+      <div class="logo">
+        <a href="../index.html">
+          <img src="../images/tim-logo.png?v=2" alt="Tim Bomboir | Boyes Group Realty" class="logo-img">
+        </a>
+      </div>
+      <nav class="nav">
+        <a href="../about.html">ABOUT</a>
+        <a href="../faq.html">FAQ</a>
+        <a href="../blog.html" class="nav-active">BLOG</a>
+        <a href="../contact.html">CONTACT</a>
+        <a href="../contact.html" class="nav-cta">WORK WITH ME ▸</a>
+      </nav>
+      <button class="mobile-menu-btn" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- POST HERO -->
+  <section class="post-hero">
+    <div class="container post-hero-inner">
+      <div class="post-breadcrumb">
+        <a href="../blog.html">Blog</a>
+        <span>›</span>
+        <span>Buying</span>
+      </div>
+      <span class="post-category-tag">Buying</span>
+      <h1>Is a Fixer-Upper Worth It <em>in Saskatoon?</em></h1>
+      <div class="post-meta">
+        <div class="post-author">
+          <div class="author-avatar">
+            <img src="../images/tim-hero.jpeg" alt="Tim Bomboir">
+          </div>
+          <span>Tim Bomboir</span>
+        </div>
+        <span class="dot"></span>
+        <span>October 2025</span>
+        <span class="dot"></span>
+        <span>7 min read</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- POST BODY -->
+  <section class="post-body">
+    <div class="container">
+      <div class="post-content">
+
+        <img src="../images/saskatoon-fixer-upper-worth-it.png" alt="Is a fixer-upper worth it in Saskatoon?" style="width:100%;border-radius:10px;border:1px solid #2a2a2a;margin-bottom:36px;display:block;">
+
+        <p>Fixer-uppers are getting more attention than ever. Buyers are increasingly willing to look past cosmetic flaws and outdated finishes to find homes they can afford and personalize. In Saskatoon's competitive market, where move-in ready homes in desirable neighbourhoods move fast and often attract multiple offers, a fixer-upper can be your way into an area you'd otherwise be priced out of.</p>
+
+        <p>But the opportunity cuts both ways. Every fixer-upper comes with unknowns — and unknowns cost money. The question isn't whether fixer-uppers have value. They do. The question is whether <strong>this fixer-upper has value for you</strong>, at this price, in this condition.</p>
+
+        <p>Here's everything you need to know before you make that call.</p>
+
+        <hr class="post-divider">
+
+        <h2>The State of Fixer-Uppers in Today's Saskatoon Market</h2>
+
+        <p>Saskatoon's housing market has seen consistent growth in recent years, fuelled by strong economic conditions and steady population increases. Move-in ready homes in established neighbourhoods are being snapped up quickly — sometimes within days of listing.</p>
+
+        <p>That creates a real opening for buyers willing to do some work. Fixer-uppers typically sit longer on the market, attract fewer competing offers, and price in a discount that — with the right improvements — can translate into meaningful equity. The gap between a fixer-upper's purchase price and its after-renovation value is where the opportunity lives.</p>
+
+        <div class="post-pull">
+          <p>"The key word is <em>right</em>. Not every renovation dollar comes back to you — and in the wrong neighbourhood, none of them do."</p>
+        </div>
+
+        <h2>The Pros of Buying a Fixer-Upper</h2>
+
+        <h3>Lower Entry Price</h3>
+        <p>The most obvious advantage: you pay less to get in the door. In a market where move-in ready homes command a premium, a fixer-upper in the same neighbourhood can come in $30,000–$80,000 lower. That gap is your renovation budget — if you spend it wisely.</p>
+
+        <h3>Customization</h3>
+        <p>You're not inheriting someone else's choices. You pick the finishes, decide which walls stay or go, choose the kitchen style. For buyers with a clear vision, this is a genuine advantage over buying a home that's been updated — just not in the direction you'd have chosen.</p>
+
+        <h3>Less Competition</h3>
+        <p>Most buyers filter for move-in ready. That means fewer competing offers and more time to think clearly, negotiate, and do proper due diligence — all things that become very difficult in a bidding war. The slower pace on a fixer-upper works in your favour.</p>
+
+        <h3>Equity Potential</h3>
+        <p>A well-executed renovation in the right neighbourhood creates real value. The gap between what you paid and what the finished home is worth — if you've managed improvements correctly — is built equity rather than borrowed equity. That's a meaningful difference.</p>
+
+        <h3>Saskatchewan Tax Benefits</h3>
+        <p>Starting in 2023, the Saskatchewan Home Renovation Tax Credit allows homeowners to claim up to 10.5% on eligible renovation expenses between $1,000 and $20,000 — up to $2,100 back on qualifying work. It won't fund a reno on its own, but every dollar helps when you're managing a project budget.</p>
+
+        <h2>The Cons of Buying a Fixer-Upper</h2>
+
+        <h3>Hidden Costs</h3>
+        <p>This is where fixer-uppers hurt people. What looks like a cosmetic issue in a showing can be a structural problem underneath. Knob-and-tube wiring, galvanized plumbing, inadequate insulation, foundation cracks — these don't show up in listing photos and can add tens of thousands of dollars to a project you thought you had priced out.</p>
+        <p>This is why a thorough pre-purchase inspection isn't optional on a fixer-upper. It's the most important thing you'll spend money on before you close.</p>
+
+        <h3>Time and Disruption</h3>
+        <p>Renovations take longer than expected. Always. A project planned for six weeks frequently runs ten to fourteen. If you're living in the home during renovation, you're in a construction zone. If you're not, you're carrying the mortgage, property taxes, and insurance on a home you can't use. Either way, account for it.</p>
+
+        <h3>Added Stress</h3>
+        <p>Managing contractors, making hundreds of small decisions, handling unexpected discoveries mid-project — it adds up in ways that are hard to anticipate. I've seen buyers who were enthusiastic about the concept become exhausted by the reality. Go in with clear expectations about what this process demands from you.</p>
+
+        <hr class="post-divider">
+
+        <h2>Key Factors to Evaluate Before Buying</h2>
+
+        <p>Not all fixer-uppers are equal. Before you get attached to a property, think through these four questions honestly.</p>
+
+        <ul>
+          <li><strong>Location and neighbourhood ceiling</strong> — A fixer-upper's value is ultimately capped by the neighbourhood around it. Improvements won't help if comparable homes in the area top out below your all-in cost. Know the ceiling before you commit to the numbers.</li>
+          <li><strong>Structural vs. cosmetic</strong> — Cosmetic issues (dated finishes, original fixtures, old flooring) are manageable and relatively predictable to price. Structural issues (foundation, major systems, framing) are expensive and carry unknowns. Learn to tell the difference early — ideally with a professional's help.</li>
+          <li><strong>Resale potential</strong> — Even if you plan to stay long-term, think about who would buy this home and at what price. Some layouts or lot configurations limit resale regardless of renovation quality.</li>
+          <li><strong>Your timeline and tolerance</strong> — If you need to be settled quickly, a fixer-upper may not be your answer. If you have flexibility, that changes the calculation considerably.</li>
+        </ul>
+
+        <h2>Financing Fixer-Uppers in Saskatoon</h2>
+
+        <p>One of the biggest misconceptions about fixer-uppers is that you need to fund all the renovations out of pocket. There are financing options specifically designed for this situation.</p>
+
+        <div class="financing-cards">
+          <div class="financing-card">
+            <h4>CMHC Improvement Mortgage (Formerly Purchase Plus Improvements)</h4>
+            <p>CMHC allows qualifying borrowers to finance both the purchase and planned renovations in a single mortgage, based on the <em>as-improved</em> value of the home. This can significantly reduce the upfront cash needed to start renovating.</p>
+            <ul>
+              <li>Minimum 5% down on the as-improved value</li>
+              <li>Licensed contractor quotes required at closing</li>
+              <li>Renovation work must be completed within 120 days</li>
+              <li>Maximum purchase price limits apply</li>
+            </ul>
+          </div>
+          <div class="financing-card">
+            <h4>Other Canadian Options</h4>
+            <ul>
+              <li><strong>Canada Guaranty Purchase Plus Improvements</strong> — Similar program through a private mortgage insurer, with comparable terms</li>
+              <li><strong>Home Equity Line of Credit (HELOC)</strong> — If you already own property with equity, a HELOC provides flexible access to renovation funds once you close on the new home</li>
+              <li><strong>Refinance after improvement</strong> — Purchase at fixer-upper price, renovate with savings, then refinance against the higher appraised value to recoup costs</li>
+            </ul>
+          </div>
+          <div class="financing-card">
+            <h4>CMHC Eco Programs</h4>
+            <p>If energy efficiency is part of your renovation plan, CMHC's Eco Improvement program offers a mortgage insurance premium refund of up to 25%. If you spend $20,000 or more on qualifying energy-efficient upgrades, that refund increases to 30%. Worth knowing before you finalize your renovation scope.</p>
+          </div>
+        </div>
+
+        <h2>Common Pitfalls to Avoid</h2>
+
+        <p>Most fixer-upper regrets trace back to one of these mistakes:</p>
+
+        <ul class="checklist">
+          <li><strong>Underestimating costs</strong> — Get three quotes, then add 15–20% as a contingency. Material costs, labour rates, and timeline overruns consistently catch buyers off guard.</li>
+          <li><strong>Skipping the inspection</strong> — Non-negotiable on a fixer-upper. A few hundred dollars can reveal problems that would cost you far more to discover after closing.</li>
+          <li><strong>Forgetting permits</strong> — Unpermitted work creates problems at resale, can affect insurance, and may require costly remediation. Know what requires a permit in Saskatoon before a single tool comes out.</li>
+          <li><strong>Hiring on price alone</strong> — The cheapest contractor is rarely the best value. Get references, verify credentials, and insist on a written contract with a clear scope of work.</li>
+          <li><strong>Renovating beyond the neighbourhood</strong> — A high-end kitchen in a neighbourhood where buyers cap out at $350,000 is money you won't recover. Match your improvement level to the market around you.</li>
+          <li><strong>Neglecting local zoning</strong> — If your plans include an addition, a secondary suite, or changes near property lines, verify what's permitted with the City of Saskatoon before you commit.</li>
+        </ul>
+
+        <h2>Key Takeaways for Saskatoon Buyers</h2>
+
+        <p>A fixer-upper can be a genuinely smart entry into the Saskatoon market — or a lesson learned the hard way. The difference almost always comes down to preparation and honest self-assessment before you sign.</p>
+
+        <ul class="checklist">
+          <li>Understand the neighbourhood's value ceiling before you run your renovation numbers</li>
+          <li>Separate cosmetic problems from structural ones — the first is opportunity, the second requires careful evaluation</li>
+          <li>Explore renovation financing options early; CMHC Improvement Mortgage in particular changes what's possible</li>
+          <li>Use the Saskatchewan Home Renovation Tax Credit — it's real money back on qualifying work</li>
+          <li>Budget conservatively and build in a contingency from the start</li>
+          <li>Never skip an inspection on a property you plan to renovate</li>
+        </ul>
+
+        <p>In Saskatoon, fixer-uppers can be either a stepping stone to your dream home or a costly detour. The ones that work out have one thing in common: the buyer understood exactly what they were getting into before they signed.</p>
+
+        <!-- AUTHOR BIO -->
+        <div class="author-bio">
+          <div class="author-bio-avatar">
+            <img src="../images/tim-hero.jpeg" alt="Tim Bomboir">
+          </div>
+          <div class="author-bio-text">
+            <h3>Tim Bomboir</h3>
+            <p class="author-title">Realtor® — Boyes Group Realty Inc.</p>
+            <p>Former educator turned Saskatoon realtor. After 30 years in teaching, I bring the same clarity and patience to real estate — breaking down complex decisions into steps you can actually act on.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="post-cta">
+    <div class="container">
+      <h2>Thinking About a Fixer-Upper?</h2>
+      <p>Let's talk through the numbers before you commit — no obligation, no pressure.</p>
+      <a href="../contact.html" class="btn btn-primary">Get in Touch ▸</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-col footer-brand">
+        <div class="logo">
+          <img src="../images/tim-logo.png?v=2" alt="Tim Bomboir | Boyes Group Realty" class="logo-img">
+        </div>
+        <p class="footer-brokerage">Boyes Group Realty</p>
+        <p>714 Duchess Street<br>Saskatoon, SK<br>S7K 0R3</p>
+      </div>
+      <div class="footer-col footer-contact">
+        <p><span class="contact-label">Phone</span><a href="tel:3066219030">306-621-9030</a></p>
+        <p><span class="contact-label">Email</span><a href="mailto:tim@timbomboir.ca">tim@timbomboir.ca</a></p>
+      </div>
+      <div class="footer-col footer-quote">
+        <p><em>"Knowledge is power — especially when it comes to your home's value."</em></p>
+        <p><strong>— Tim Bomboir</strong></p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2025 Tim Bomboir | Boyes Group Realty &nbsp;·&nbsp; <a href="../privacy/">Privacy Policy</a></p>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelector('.mobile-menu-btn').addEventListener('click', () => {
+      document.querySelector('.nav').classList.toggle('active');
+    });
+    document.querySelectorAll('.nav a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.querySelector('.nav').classList.remove('active');
+      });
+    });
+  </script>
+
+
+<!-- ============================================================
+     Tim Bomboir contact widget
+     Paste this whole block just before </body> on every page.
+     To change colours, edit the two values under :root below.
+     ============================================================ -->
+<style>
+  :root {
+    --tb-widget-color: #e8632b;   /* brand orange */
+    --tb-widget-text: #ffffff;    /* text/icon colour on the button */
+  }
+  .tb-cw { position: fixed; right: 20px; bottom: 20px; z-index: 9999; font-family: inherit; }
+  .tb-cw__btn {
+    width: 60px; height: 60px; border-radius: 50%; border: none; cursor: pointer;
+    background: var(--tb-widget-color); color: #141414;
+    box-shadow: 0 4px 14px rgba(0,0,0,.25);
+    display: flex; align-items: center; justify-content: center;
+    transition: transform .15s ease;
+  }
+  .tb-cw__btn:hover { transform: scale(1.06); }
+  .tb-cw__btn:focus-visible { outline: 3px solid #f2b705; outline-offset: 3px; }
+  .tb-cw__btn svg { width: 28px; height: 28px; }
+  .tb-cw__btn { padding: 0; overflow: hidden; border: 3px solid var(--tb-widget-color); }
+  .tb-cw__btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tb-cw__btn svg { display: none; }
+  .tb-cw__btn.no-photo svg { display: block; }
+  .tb-cw__head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .tb-cw__head img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+  .tb-cw__head h2 { margin: 0; }
+  .tb-cw__head span { font-size: 13px; color: #666; }
+  .tb-cw__panel {
+    position: absolute; right: 0; bottom: 74px; width: 290px; max-width: calc(100vw - 40px);
+    background: #fff; color: #222; border-radius: 12px; padding: 18px;
+    box-shadow: 0 8px 28px rgba(0,0,0,.2);
+    opacity: 0; transform: translateY(10px); pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease;
+  }
+  .tb-cw.is-open .tb-cw__panel { opacity: 1; transform: translateY(0); pointer-events: auto; }
+  .tb-cw__panel h2 { margin: 0 0 4px; font-size: 18px; line-height: 1.3; }
+  .tb-cw__panel p { margin: 0 0 14px; font-size: 14px; line-height: 1.45; color: #555; }
+  .tb-cw__link {
+    display: block; padding: 10px 12px; margin-bottom: 8px; border-radius: 8px;
+    border: 1px solid #e3e3e3; text-decoration: none; color: #222; font-size: 15px;
+  }
+  .tb-cw__link:hover, .tb-cw__link:focus-visible { border-color: var(--tb-widget-color); background: #fdf1eb; }
+  .tb-cw__link--primary { background: var(--tb-widget-color); color: #141414; border-color: var(--tb-widget-color); text-align: center; margin: 12px 0 0; }
+  .tb-cw__link--primary:hover, .tb-cw__link--primary:focus-visible { background: var(--tb-widget-color); opacity: .9; }
+  @media (max-width: 480px) { .tb-cw { right: 14px; bottom: 14px; } }
+  @media print { .tb-cw { display: none; } }
+</style>
+
+<div class="tb-cw" id="tbContactWidget">
+  <div class="tb-cw__panel" id="tbContactPanel" role="dialog" aria-label="Contact Tim" aria-hidden="true">
+    <div class="tb-cw__head">
+      <!-- Change src to the path of your headshot -->
+      <img src="/images/tim-hero.jpeg" alt="Tim Bomboir" onerror="this.style.display='none'">
+      <div>
+        <h2>Have a question?</h2>
+        <span>Tim Bomboir, REALTOR®</span>
+      </div>
+    </div>
+    <p>Reach me directly. No pitch, just the plan.</p>
+    <a class="tb-cw__link" href="tel:+13066219030">📞 Call 306-621-9030</a>
+    <a class="tb-cw__link" href="sms:+13066219030">💬 Text me</a>
+    <a class="tb-cw__link" href="mailto:tim@timbomboir.ca">✉️ tim@timbomboir.ca</a>
+    <!-- Point this at your contact page or form section -->
+    <a class="tb-cw__link tb-cw__link--primary" href="/contact.html">Send me a message</a>
+  </div>
+  <button class="tb-cw__btn" id="tbContactBtn" aria-controls="tbContactPanel" aria-expanded="false" aria-label="Open contact options">
+    <!-- Same headshot path as above. If it can't load, the chat icon shows instead. -->
+    <img src="/images/tim-hero.jpeg" alt="" onerror="this.remove(); document.getElementById('tbContactBtn').classList.add('no-photo');">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+    </svg>
+  </button>
+</div>
+
+<script>
+  (function () {
+    var wrap = document.getElementById('tbContactWidget');
+    var btn = document.getElementById('tbContactBtn');
+    var panel = document.getElementById('tbContactPanel');
+    function setOpen(open) {
+      wrap.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', open);
+      btn.setAttribute('aria-label', open ? 'Close contact options' : 'Open contact options');
+      panel.setAttribute('aria-hidden', !open);
+    }
+    btn.addEventListener('click', function () { setOpen(!wrap.classList.contains('is-open')); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', function (e) { if (!wrap.contains(e.target)) setOpen(false); });
+
+    // Auto-open once per visit after the visitor starts scrolling (not on form pages)
+    var KEY = 'tbWidgetSeen';
+    var seen = false;
+    try { seen = sessionStorage.getItem(KEY) === '1'; } catch (e) {}
+    btn.addEventListener('click', function () { try { sessionStorage.setItem(KEY, '1'); } catch (e) {} seen = true; });
+    if (!seen && !/contact|buyerintake|buyerquiz/.test(location.pathname)) {
+      var onScroll = function () {
+        if (window.scrollY > 300) {
+          window.removeEventListener('scroll', onScroll);
+          if (seen) return;
+          seen = true;
+          try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+          setOpen(true);
+        }
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+    }
+  })();
+</script>
+
+</body>
+</html>

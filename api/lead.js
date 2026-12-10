@@ -29,7 +29,7 @@ export default async function handler(req, res) {
   if (limited(ip)) return res.status(429).json({ error: 'rate_limited' });
 
   const source = clean(body.form_source, 40);
-  if (source !== 'open-book-plan' && source !== 'home-valuation') return res.status(400).json({ error: 'bad_source' });
+  if (!['open-book-plan', 'home-valuation', 'buyer-intake'].includes(source)) return res.status(400).json({ error: 'bad_source' });
 
   const lead = {
     form_source: source,
@@ -40,6 +40,13 @@ export default async function handler(req, res) {
     property_type: clean(body.property_type, 60),
     timeline: clean(body.timeline, 60),
     message: clean(body.message, 2000),
+    // buyer intake (the older buyer form)
+    buyer2: clean(body.buyer2, 120),
+    lender: clean(body.lender, 160),
+    preapproval: clean(body.preapproval, 60),
+    possession: clean(body.possession, 160),
+    flexibility: clean(body.flexibility, 300),
+    other: clean(body.other, 2000),
   };
   if (!lead.name || !emailRe.test(lead.email)) return res.status(400).json({ error: 'invalid' });
   if (source === 'home-valuation' && !lead.address) return res.status(400).json({ error: 'invalid' });
@@ -50,6 +57,12 @@ export default async function handler(req, res) {
     lead.timeline && `Timeline: ${lead.timeline}`,
     lead.address && `Address: ${lead.address}`,
     lead.message && `Message: ${lead.message}`,
+    lead.buyer2 && `Second buyer: ${lead.buyer2}`,
+    lead.lender && `Lender: ${lead.lender}`,
+    lead.preapproval && `Pre-approval: ${lead.preapproval}`,
+    lead.possession && `Possession: ${lead.possession}`,
+    lead.flexibility && `Flexibility: ${lead.flexibility}`,
+    lead.other && `Other: ${lead.other}`,
   ].filter(Boolean).join('\n');
 
   try {

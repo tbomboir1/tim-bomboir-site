@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What to Actually Look For in a REALTOR® | Tim Bomboir</title>
+  <meta name="description" content="Skip the generic checklists. Here's what actually matters when choosing a REALTOR® — from someone who's seen both sides of the table.">
+  <link rel="stylesheet" href="/legacy.css?v=8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400..800;1,400..800&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&display=swap" rel="stylesheet">
+  <style>
+    /* ===== POST HERO ===== */
+    .post-hero {
+      padding: 140px 0 60px;
+      background: var(--dark);
+      border-bottom: 1px solid #333;
+    }
+
+    .post-hero-inner {
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    .post-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8125rem;
+      color: #555;
+      margin-bottom: 24px;
+    }
+
+    .post-breadcrumb a {
+      color: #555;
+      transition: color 0.2s;
+    }
+
+    .post-breadcrumb a:hover { color: var(--orange); }
+    .post-breadcrumb span { color: #333; }
+
+    .post-category-tag {
+      display: inline-block;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: var(--orange);
+      color: #141414;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 16px;
+    }
+
+    .post-hero h1 {
+      font-family: var(--font-heading); letter-spacing: -0.02em;
+      font-size: 2.208rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .post-hero h1 em { font-style: italic; }
+
+    .post-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.9375rem;
+      color: #555;
+      flex-wrap: wrap;
+    }
+
+    .post-meta .dot {
+      width: 3px;
+      height: 3px;
+      background: #444;
+      border-radius: 50%;
+    }
+
+    .post-author {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .author-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #333;
+      flex-shrink: 0;
+    }
+
+    .author-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ===== POST BODY ===== */
+    .post-body {
+      padding: 64px 0 80px;
+      background: var(--darker);
+      border-top: 1px solid #2a2a2a;
+    }
+
+    .post-content {
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    .post-content p {
+      color: var(--text-gray);
+      font-size: 1.0625rem;
+      line-height: 1.85;
+      margin-bottom: 24px;
+    }
+
+    .post-content p strong {
+      color: var(--white);
+      font-weight: 600;
+    }
+
+    .post-content h2 {
+      font-family: var(--font-heading);
+      font-size: 1.38rem;
+      font-weight: 600;
+      color: var(--white);
+      margin: 48px 0 16px;
+      padding-top: 8px;
+    }
+
+    .post-divider {
+      border: none;
+      border-top: 1px solid #222;
+      margin: 48px 0;
+    }
+
+    .post-pull {
+      border-left: 3px solid var(--orange);
+      padding: 20px 28px;
+      margin: 40px 0;
+      background: #141414;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .post-pull p {
+      font-family: var(--font-heading);
+      font-size: 1.2rem;
+      font-style: italic;
+      color: var(--light-gray) !important;
+      margin-bottom: 0 !important;
+      line-height: 1.6;
+    }
+
+    /* ===== QUESTION CARDS ===== */
+    .question-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin: 40px 0;
+    }
+
+    .question-card {
+      background: var(--card-bg);
+      border: 1px solid #333;
+      border-radius: 10px;
+      padding: 28px 32px;
+      margin-bottom: 16px;
+    }
+
+    .question-card .q-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      background: var(--orange);
+      color: #141414;
+      border-radius: 50%;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      margin-right: 12px;
+      flex-shrink: 0;
+      vertical-align: middle;
+    }
+
+    .question-card .q-title {
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 14px;
+      line-height: 1.35;
+    }
+
+    .question-card p {
+      color: var(--text-gray);
+      font-size: 1rem;
+      line-height: 1.8;
+      margin-bottom: 0;
+    }
+
+    /* ===== AUTHOR BIO ===== */
+    .author-bio {
+      max-width: 740px;
+      margin: 56px auto 0;
+      background: var(--card-bg);
+      border: 1px solid #333;
+      border-radius: 12px;
+      padding: 32px;
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+    }
+
+    .author-bio-avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #333;
+    }
+
+    .author-bio-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .author-bio-text h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--white);
+    }
+
+    .author-bio-text .author-title {
+      font-size: 0.8125rem;
+      color: var(--orange);
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+
+    .author-bio-text p {
+      font-size: 1rem;
+      color: var(--text-gray);
+      line-height: 1.65;
+      margin-bottom: 0;
+    }
+
+    /* ===== CTA ===== */
+    .post-cta {
+      padding: 72px 0;
+      background: var(--dark);
+      border-top: 3px solid var(--orange);
+      border-bottom: 3px solid var(--orange);
+      text-align: center;
+    }
+
+    .post-cta h2 {
+      font-family: var(--font-heading);
+      font-size: 1.472rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .post-cta p {
+      color: var(--text-gray);
+      margin-bottom: 28px;
+      font-size: 1rem;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .post-hero h1 { font-size: 1.7rem; }
+      .author-bio { flex-direction: column; }
+      .question-card { padding: 22px 20px; }
+    }
+  </style>
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '213296378454611');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=213296378454611&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container header-inner">
+      <div class="logo">
+        <a href="../index.html">
+          <img src="../images/tim-logo.png?v=2" alt="Tim Bomboir | Boyes Group Realty" class="logo-img">
+        </a>
+      </div>
+      <nav class="nav">
+        <a href="../about.html">ABOUT</a>
+        <a href="../faq.html">FAQ</a>
+        <a href="../blog.html" class="nav-active">BLOG</a>
+        <a href="../contact.html">CONTACT</a>
+        <a href="../contact.html" class="nav-cta">WORK WITH ME ▸</a>
+      </nav>
+      <button class="mobile-menu-btn" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- POST HERO -->
+  <section class="post-hero">
+    <div class="container post-hero-inner">
+      <div class="post-breadcrumb">
+        <a href="../blog.html">Blog</a>
+        <span>›</span>
+        <span>Advice</span>
+      </div>
+      <span class="post-category-tag">Advice</span>
+      <h1>What to Actually Look For<br><em>in a REALTOR®</em></h1>
+      <div class="post-meta">
+        <div class="post-author">
+          <div class="author-avatar">
+            <img src="../images/tim-hero.jpeg" alt="Tim Bomboir">
+          </div>
+          <span>Tim Bomboir</span>
+        </div>
+        <span class="dot"></span>
+        <span>May 2026</span>
+        <span class="dot"></span>
+        <span>3 min read</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- POST BODY -->
+  <section class="post-body">
+    <div class="container">
+      <div class="post-content">
+
+        <p>There's no shortage of checklists out there for choosing a real estate agent. Ten questions to ask. Twenty red flags to watch for. A scoring matrix for comparing your options.</p>
+
+        <p>Honestly? Most of them overcomplicate it.</p>
+
+        <p>Here's what I've noticed after working in this business: the good agents are more similar than different. They work full time, they know the market, they have systems, they use the tools. That stuff is table stakes. The real question isn't whether someone checks the boxes. It's whether they'll actually be there for you when things get uncertain, and whether you trust them enough to listen when they tell you something you might not want to hear.</p>
+
+        <p>That said, there are a few things worth paying attention to.</p>
+
+        <hr class="post-divider">
+
+        <div class="question-list">
+
+          <div class="question-card">
+            <p class="q-title"><span class="q-number">1</span> Do they know the market, or do they just talk about it?</p>
+            <p>There's a difference between someone who follows the market and someone who can explain what it means for your specific situation. A good agent can tell you what homes are actually selling for in the neighbourhood you're looking at, how long things are sitting, and whether the list price reflects reality. If they're vague on the numbers, that's worth noting.</p>
+          </div>
+
+          <div class="question-card">
+            <p class="q-title"><span class="q-number">2</span> Do they have a plan?</p>
+            <p>For sellers especially, ask what their marketing approach looks like. Not just "we'll list it on MLS" — that's everything. Ask how they'd price it, how they'd present it, and what happens if it doesn't move in the first two weeks. A good agent has thought through these scenarios before you even bring them up.</p>
+          </div>
+
+          <div class="question-card">
+            <p class="q-title"><span class="q-number">3</span> What's their communication style?</p>
+            <p>This one matters more than most people realize. You want to know upfront how often you'll hear from them, through what channel, and what happens if you have a question on a Saturday afternoon. There's no wrong answer, but there's a wrong fit. If you're someone who wants regular updates and they're someone who only reaches out when there's news, that gap will cause stress.</p>
+          </div>
+
+          <div class="question-card">
+            <p class="q-title"><span class="q-number">4</span> Do they have references?</p>
+            <p>Any agent worth working with should be happy to connect you with past clients. Not a testimonials page — actual names and numbers. Most of their business probably comes from referrals anyway, so this shouldn't be a hard ask.</p>
+          </div>
+
+          <div class="question-card">
+            <p class="q-title"><span class="q-number">5</span> Can they give you their list-to-sale ratio?</p>
+            <p>This tells you something real. It's the difference between an agent who gets homes sold and one who gets homes listed. Those aren't always the same thing.</p>
+          </div>
+
+          <div class="question-card">
+            <p class="q-title"><span class="q-number">6</span> Do they have a network?</p>
+            <p>Real estate touches a lot of moving parts — lawyers, inspectors, mortgage brokers, contractors. An agent who's been around will have people they trust and can refer you to. That network is genuinely useful, especially if you're new to the process.</p>
+          </div>
+
+        </div>
+
+        <hr class="post-divider">
+
+        <div class="post-pull">
+          <p>"You're choosing someone to walk with you through one of the bigger financial decisions you'll make. What matters most is whether you feel like they're on your side — and whether they'll be honest with you even when it's inconvenient."</p>
+        </div>
+
+        <p>The checklist stuff matters, but what matters more is whether you feel like they're on your side and whether they'll be honest with you even when it's inconvenient.</p>
+
+        <p>The best thing you can do is have a conversation. Ask your questions. See how they answer. Trust your gut a little.</p>
+
+        <!-- AUTHOR BIO -->
+        <div class="author-bio">
+          <div class="author-bio-avatar">
+            <img src="../images/tim-hero.jpeg" alt="Tim Bomboir">
+          </div>
+          <div class="author-bio-text">
+            <h3>Tim Bomboir</h3>
+            <p class="author-title">REALTOR® — Boyes Group Realty Inc.</p>
+            <p>Former educator turned Saskatoon realtor. After 30 years in teaching, I bring the same clarity and patience to real estate — breaking down complex decisions into steps you can actually act on.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="post-cta">
+    <div class="container">
+      <h2>Want to Talk Through the Process?</h2>
+      <p>Whether you're buying, selling, or just figuring out your options — I'm happy to have an honest conversation with no pressure attached.</p>
+      <a href="../contact.html" class="btn btn-primary">Get in Touch ▸</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-col footer-brand">
+        <div class="logo">
+          <img src="../images/tim-logo.png?v=2" alt="Tim Bomboir | Boyes Group Realty" class="logo-img">
+        </div>
+        <p class="footer-brokerage">Boyes Group Realty</p>
+        <p>714 Duchess Street<br>Saskatoon, SK<br>S7K 0R3</p>
+      </div>
+      <div class="footer-col footer-contact">
+        <p><span class="contact-label">Phone</span><a href="tel:3066219030">306-621-9030</a></p>
+        <p><span class="contact-label">Email</span><a href="mailto:tim@timbomboir.ca">tim@timbomboir.ca</a></p>
+      </div>
+      <div class="footer-col footer-quote">
+        <p><em>"Knowledge is power — especially when it comes to your home's value."</em></p>
+        <p><strong>— Tim Bomboir</strong></p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2025 Tim Bomboir | Boyes Group Realty &nbsp;·&nbsp; <a href="../privacy/">Privacy Policy</a></p>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelector('.mobile-menu-btn').addEventListener('click', () => {
+      document.querySelector('.nav').classList.toggle('active');
+    });
+    document.querySelectorAll('.nav a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.querySelector('.nav').classList.remove('active');
+      });
+    });
+  </script>
+
+
+<!-- ============================================================
+     Tim Bomboir contact widget
+     Paste this whole block just before </body> on every page.
+     To change colours, edit the two values under :root below.
+     ============================================================ -->
+<style>
+  :root {
+    --tb-widget-color: #e8632b;   /* brand orange */
+    --tb-widget-text: #ffffff;    /* text/icon colour on the button */
+  }
+  .tb-cw { position: fixed; right: 20px; bottom: 20px; z-index: 9999; font-family: inherit; }
+  .tb-cw__btn {
+    width: 60px; height: 60px; border-radius: 50%; border: none; cursor: pointer;
+    background: var(--tb-widget-color); color: #141414;
+    box-shadow: 0 4px 14px rgba(0,0,0,.25);
+    display: flex; align-items: center; justify-content: center;
+    transition: transform .15s ease;
+  }
+  .tb-cw__btn:hover { transform: scale(1.06); }
+  .tb-cw__btn:focus-visible { outline: 3px solid #f2b705; outline-offset: 3px; }
+  .tb-cw__btn svg { width: 28px; height: 28px; }
+  .tb-cw__btn { padding: 0; overflow: hidden; border: 3px solid var(--tb-widget-color); }
+  .tb-cw__btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tb-cw__btn svg { display: none; }
+  .tb-cw__btn.no-photo svg { display: block; }
+  .tb-cw__head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .tb-cw__head img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+  .tb-cw__head h2 { margin: 0; }
+  .tb-cw__head span { font-size: 13px; color: #666; }
+  .tb-cw__panel {
+    position: absolute; right: 0; bottom: 74px; width: 290px; max-width: calc(100vw - 40px);
+    background: #fff; color: #222; border-radius: 12px; padding: 18px;
+    box-shadow: 0 8px 28px rgba(0,0,0,.2);
+    opacity: 0; transform: translateY(10px); pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease;
+  }
+  .tb-cw.is-open .tb-cw__panel { opacity: 1; transform: translateY(0); pointer-events: auto; }
+  .tb-cw__panel h2 { margin: 0 0 4px; font-size: 18px; line-height: 1.3; }
+  .tb-cw__panel p { margin: 0 0 14px; font-size: 14px; line-height: 1.45; color: #555; }
+  .tb-cw__link {
+    display: block; padding: 10px 12px; margin-bottom: 8px; border-radius: 8px;
+    border: 1px solid #e3e3e3; text-decoration: none; color: #222; font-size: 15px;
+  }
+  .tb-cw__link:hover, .tb-cw__link:focus-visible { border-color: var(--tb-widget-color); background: #fdf1eb; }
+  .tb-cw__link--primary { background: var(--tb-widget-color); color: #141414; border-color: var(--tb-widget-color); text-align: center; margin: 12px 0 0; }
+  .tb-cw__link--primary:hover, .tb-cw__link--primary:focus-visible { background: var(--tb-widget-color); opacity: .9; }
+  @media (max-width: 480px) { .tb-cw { right: 14px; bottom: 14px; } }
+  @media print { .tb-cw { display: none; } }
+</style>
+
+<div class="tb-cw" id="tbContactWidget">
+  <div class="tb-cw__panel" id="tbContactPanel" role="dialog" aria-label="Contact Tim" aria-hidden="true">
+    <div class="tb-cw__head">
+      <!-- Change src to the path of your headshot -->
+      <img src="/images/tim-hero.jpeg" alt="Tim Bomboir" onerror="this.style.display='none'">
+      <div>
+        <h2>Have a question?</h2>
+        <span>Tim Bomboir, REALTOR®</span>
+      </div>
+    </div>
+    <p>Reach me directly. No pitch, just the plan.</p>
+    <a class="tb-cw__link" href="tel:+13066219030">📞 Call 306-621-9030</a>
+    <a class="tb-cw__link" href="sms:+13066219030">💬 Text me</a>
+    <a class="tb-cw__link" href="mailto:tim@timbomboir.ca">✉️ tim@timbomboir.ca</a>
+    <!-- Point this at your contact page or form section -->
+    <a class="tb-cw__link tb-cw__link--primary" href="/contact.html">Send me a message</a>
+  </div>
+  <button class="tb-cw__btn" id="tbContactBtn" aria-controls="tbContactPanel" aria-expanded="false" aria-label="Open contact options">
+    <!-- Same headshot path as above. If it can't load, the chat icon shows instead. -->
+    <img src="/images/tim-hero.jpeg" alt="" onerror="this.remove(); document.getElementById('tbContactBtn').classList.add('no-photo');">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+    </svg>
+  </button>
+</div>
+
+<script>
+  (function () {
+    var wrap = document.getElementById('tbContactWidget');
+    var btn = document.getElementById('tbContactBtn');
+    var panel = document.getElementById('tbContactPanel');
+    function setOpen(open) {
+      wrap.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', open);
+      btn.setAttribute('aria-label', open ? 'Close contact options' : 'Open contact options');
+      panel.setAttribute('aria-hidden', !open);
+    }
+    btn.addEventListener('click', function () { setOpen(!wrap.classList.contains('is-open')); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', function (e) { if (!wrap.contains(e.target)) setOpen(false); });
+
+    // Auto-open once per visit after the visitor starts scrolling (not on form pages)
+    var KEY = 'tbWidgetSeen';
+    var seen = false;
+    try { seen = sessionStorage.getItem(KEY) === '1'; } catch (e) {}
+    btn.addEventListener('click', function () { try { sessionStorage.setItem(KEY, '1'); } catch (e) {} seen = true; });
+    if (!seen && !/contact|buyerintake|buyerquiz/.test(location.pathname)) {
+      var onScroll = function () {
+        if (window.scrollY > 300) {
+          window.removeEventListener('scroll', onScroll);
+          if (seen) return;
+          seen = true;
+          try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+          setOpen(true);
+        }
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+    }
+  })();
+</script>
+
+</body>
+</html>

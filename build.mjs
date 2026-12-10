@@ -1,5 +1,5 @@
 // Static build: renders src/ + config.json into dist/. Run: node build.mjs
-import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync, existsSync, readdirSync } from 'node:fs';
 
 const cfg = JSON.parse(readFileSync('config.json', 'utf8'));
 const { SHOW_PROMISES: PROM, SHOW_TESTIMONIALS: TEST, SHOW_PAST_CLIENT_LINE: PAST } = cfg;
@@ -340,7 +340,7 @@ ${faq.map(([q, a]) => `      <details><summary>${q}</summary><p>${a}</p></detail
 
 /* ---------- privacy page ---------- */
 const pick = (re) => html.match(re)[0];
-const headerHtml = pick(/<header>[\s\S]*?<\/header>/).replace(/href="#/g, 'href="/#');
+const headerHtml = pick(/<header>[\s\S]*?<\/header>/).replace(/href="#/g, 'href="/#').replace(/src="images\//g, 'src="/images/');
 const footerHtml = pick(/<footer class="site">[\s\S]*?<\/footer>/);
 const privacyHtml = `<!DOCTYPE html>
 <html lang="en-CA">
@@ -370,9 +370,19 @@ ${footerHtml}
 rmSync('dist', { recursive: true, force: true });
 mkdirSync('dist', { recursive: true });
 writeFileSync('dist/index.html', html);
-writeFileSync('dist/privacy.html', privacyHtml);
+mkdirSync('dist/privacy', { recursive: true });
+writeFileSync('dist/privacy/index.html', privacyHtml);
 cpSync('src/styles.css', 'dist/styles.css');
 cpSync('src/app.js', 'dist/app.js');
 cpSync('images', 'dist/images', { recursive: true });
+// older pages kept at their original addresses (blog, buyer intake)
+cpSync('src/legacy/blog.html', 'dist/blog.html');
+cpSync('src/legacy/blog', 'dist/blog', { recursive: true });
+cpSync('src/legacy/buyerintake', 'dist/buyerintake', { recursive: true });
+cpSync('src/legacy/legacy.css', 'dist/legacy.css');
+const posts = readdirSync('src/legacy/blog').filter((f) => f.endsWith('.html')).sort();
+const sm = ['', 'privacy', 'blog.html', 'buyerintake/', ...posts.map((f) => 'blog/' + f)];
+writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sm.map((u) => `  <url><loc>${URL_}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
+writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${URL_}sitemap.xml\n`);
 if (existsSync('downloads')) cpSync('downloads', 'dist/downloads', { recursive: true });
 console.log('built dist/index.html', { PROM, TEST, PAST });

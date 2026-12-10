@@ -12,7 +12,7 @@ const cta = (cls = 'pill solid big', label = 'Get the Open Book Plan') => `<a cl
 
 /* ---------- content ---------- */
 const services = [
-  ['A pricing plan you’ll understand.', 'A full market analysis plus a one-page summary we go through at your kitchen table. You’ll see why the price is what it is, not just the number.', 'Price'],
+  ['A pricing plan you’ll understand.', 'A full market analysis plus a one-page summary we go through when we meet. You’ll see why the price is what it is, not just the number.', 'Price'],
   ['A prep walkthrough.', 'We go room by room with you before photos, with a short list of what to do. Your prep effort goes where buyers notice it.', 'Price, less stress'],
   ['Professional photos, video, drone (where applicable) and floor plans.', 'Buyers often see your home online first, so it needs to look its best there.', 'Price, time'],
   ['Your home’s own web page.', 'Every photo, the video, the floor plan and the neighbourhood in one link that’s easy to share.', 'Time'],
@@ -54,11 +54,11 @@ const meansOut = PROM ? means : means.map(([t, b]) => t === 'Nothing behind clos
 
 const steps = [
   ['Read the plan.', 'Get the Open Book Plan by email and skim it. Write down your questions.'],
-  ['Sit down at your kitchen table.', 'We go through your price with the sales behind it, the plan, the promises and our fee, with the math shown. You don’t decide that day unless you want to.'],
+  ['Sit down together.', 'We go through your price with the sales behind it, the plan, the promises and our fee, with the math shown. You don’t decide that day unless you want to.'],
   ['Get ready and launch.', 'Prep walkthrough, photos, video and your home’s own page, then the launch on MLS®, REALTOR.ca and Facebook.'],
   ['Fridays, offers and closing.', 'An update every Friday, every offer explained line by line, and we coordinate everything through to possession day.'],
 ];
-const stepsOut = PROM ? steps : steps.map(([t, b]) => t === 'Sit down at your kitchen table.' ? [t, 'We go through your price with the sales behind it, the plan and our fee, with the math shown. You don’t decide that day unless you want to.'] : [t, b]);
+const stepsOut = PROM ? steps : steps.map(([t, b]) => t === 'Sit down together.' ? [t, 'We go through your price with the sales behind it, the plan and our fee, with the math shown. You don’t decide that day unless you want to.'] : [t, b]);
 
 const faqAll = [
   ['What does it cost?', 'We’ll show you the exact numbers for your home when we meet, with the math written out. Before you sign any contracts.'],
@@ -82,6 +82,7 @@ const field = (form, { label, name, type = 'text', req = false, ac = '', options
   return `<div class="field"><label for="${id}">${label}</label>${ctl}<div class="err" id="${id}-err" aria-live="polite"></div></div>`;
 };
 const hidden = (form, src) => `<input type="hidden" name="form_source" value="${src}"><div class="hp" aria-hidden="true"><label for="${form}-website">Leave this empty</label><input id="${form}-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>`;
+const PRIV_B = 'We\u2019ll only use your details to prepare your estimate and answer your questions.';
 const PRIV = 'We’ll only use your details to send the plan and answer your questions.';
 const PRIV_PRIVACY = cfg.privacyPolicyExists ? ' <a href="/privacy">Privacy policy</a>.' : '<!-- TODO: add a link to /privacy once that page exists -->';
 
@@ -98,7 +99,7 @@ const ogDesc = PROM
 const ogTitle = 'The Open Book Plan: Selling Your Saskatoon Home, Explained';
 const ld = [
   { '@context': 'https://schema.org', '@type': 'RealEstateAgent', name: 'Tim Bomboir', telephone: '+1-306-621-9030', email: 'tbomboir@gmail.com', url: URL_,
-    address: { '@type': 'PostalAddress', streetAddress: '714 Duchess Street', addressLocality: 'Saskatoon', addressRegion: 'SK', postalCode: 'S7K 0R3', addressCountry: 'CA' },
+    address: { '@type': 'PostalAddress', streetAddress: '1171 8th Street East', addressLocality: 'Saskatoon', addressRegion: 'SK', postalCode: 'S7H 0S3', addressCountry: 'CA' },
     areaServed: 'Saskatoon', parentOrganization: { '@type': 'Organization', name: 'Boyes Group Realty Inc.' } },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
 ];
@@ -279,7 +280,7 @@ ${faq.map(([q, a]) => `      <details><summary>${q}</summary><p>${a}</p></detail
 <section class="panel navy" aria-labelledby="close-h">
   <div class="wrap">
     <h2 id="close-h" class="fade">Thinking about selling, even a year from now?</h2>
-    <p class="lead fade">Read the plan first. When you’re ready, we’ll walk you through it at your kitchen table. No pitch, just the plan.</p>
+    <p class="lead fade">Read the plan first. We’ll walk you through it when we meet. No pitch, just the plan.</p>
     <div class="btn-row band-btns fade">
       <a class="pill big" href="#get-the-plan">Get the Open Book Plan</a>
       <a class="pill big ghost" href="${TIM_TEL}">Call or text Tim: ${TIM}</a>
@@ -290,7 +291,7 @@ ${faq.map(([q, a]) => `      <details><summary>${q}</summary><p>${a}</p></detail
 <section class="panel" id="valuation" aria-labelledby="val-h">
   <div class="wrap">
     <h2 id="val-h" class="fade">Just want a number first?</h2>
-    <p class="lead fade">Tell us about your home and we’ll get back to you with a market-based estimate built from real local sales, with the reasoning behind it, the way our Property Report Card lays it out.</p>
+    <p class="lead fade">Tell us about your home and we’ll get back to you with a market-based estimate built from real local sales, with the reasoning behind it.</p>
     <form data-form="home-valuation" class="fade" action="#" method="post">
       ${field('b', { label: 'Name', name: 'name', req: true, ac: 'name' })}
       ${field('b', { label: 'Email', name: 'email', type: 'email', req: true, ac: 'email' })}
@@ -300,7 +301,7 @@ ${faq.map(([q, a]) => `      <details><summary>${q}</summary><p>${a}</p></detail
       ${hidden('b', 'home-valuation')}
       <div class="form-msg"></div>
       <div><button class="pill solid big" type="submit">Request my valuation</button></div>
-      <p class="fine">${PRIV}${PRIV_PRIVACY}</p>
+      <p class="fine">${PRIV_B}${PRIV_PRIVACY}</p>
     </form>
   </div>
 </section>
@@ -308,10 +309,10 @@ ${faq.map(([q, a]) => `      <details><summary>${q}</summary><p>${a}</p></detail
 <section class="panel soft buyers last" aria-labelledby="buy-h">
   <div class="wrap">
     <h2 id="buy-h" class="fade">Buying, not selling?</h2>
-    <p class="lead fade">The same approach works on the other side: we explain it first, and you decide. Call Tim, or start with the buyer guides at skhomereport.com.</p>
+    <p class="lead fade">The same approach works on the other side: we explain it first, and you decide. Call Tim, or start with the Buyer Readiness Quiz.</p>
     <div class="btn-row fade">
       <a class="pill solid big" href="${TIM_TEL}">Call Tim</a>
-      <a class="pill line big" href="https://skhomereport.com/buyers/" rel="noopener">Buyer guides</a>
+      <a class="pill line big" href="https://skhomereport.com/buyers/" rel="noopener">Buyer Readiness Quiz</a>
     </div>
   </div>
 </section>
@@ -319,7 +320,7 @@ ${faq.map(([q, a]) => `      <details><summary>${q}</summary><p>${a}</p></detail
 
 <footer class="site">
   <div class="wrap">
-    <p>Bomboir Real Estate Team · Boyes Group Realty Inc. · 714 Duchess Street, Saskatoon, SK S7K 0R3</p>
+    <p>Bomboir Real Estate Team · Boyes Group Realty Inc. · 1171 8th Street East, Saskatoon, SK S7H 0S3</p>
     <p>Tim Bomboir: <a href="${TIM_TEL}">${TIM}</a> · <a href="mailto:tbomboir@gmail.com">tbomboir@gmail.com</a> · Spencer Bomboir: <a href="${SPN_TEL}">${SPN}</a> · <a href="mailto:bomboirs@gmail.com">bomboirs@gmail.com</a></p>
     <p>© 2026 Tim Bomboir</p>
     <p>REALTOR® and MLS® are trademarks controlled by The Canadian Real Estate Association (CREA).</p>

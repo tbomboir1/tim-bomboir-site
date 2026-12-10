@@ -250,7 +250,7 @@ ${quotes.map(([q, n]) => `      <blockquote class="fade"><p>“${esc(q)}”</p><
         <p>I spent 30 years in education as a teacher and a school administrator. I found out my real calling wasn’t only teaching students. It was helping families make one of the biggest decisions of their lives with confidence. Five years and 34 transactions later at Boyes Group Realty, I still work the way I taught. I explain it first, and you decide. You’ll never sign something you don’t understand. I’m a husband, a dad and a grandpa, and family comes first for me. I’ll treat your family’s move the same way.</p>
       </div>
       <div class="person fade">
-        <div class="ph" data-placeholder="/images/spencer.jpg" role="img" aria-label="Spencer Bomboir, REALTOR®">Photo of Spencer coming soon</div>
+        <img class="ph-img" src="images/spencer.jpg" alt="Spencer Bomboir, REALTOR®" width="440" height="440" loading="lazy">
         <h3>Spencer Bomboir.</h3>
         <p>Spencer is the other half of the Bomboir Real Estate Team. He brings marketing and technical expertise to your sale. We work as a team, so you get faster answers and showings that get covered.</p>
       </div>

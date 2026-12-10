@@ -245,7 +245,7 @@ ${quotes.map(([q, n]) => `      <blockquote class="fade"><p>“${esc(q)}”</p><
     <h2 id="about-h" class="fade">A teacher’s approach. A family team.</h2>
     <div class="people" style="margin-top:36px">
       <div class="person fade">
-        <img class="ph-img" src="images/tim.jpg" alt="Tim Bomboir, REALTOR®" width="720" height="900" loading="lazy">
+        <img class="ph-img" src="images/tim.jpg" alt="Tim Bomboir, REALTOR®" width="440" height="440" loading="lazy">
         <h3>Tim Bomboir.</h3>
         <p>I spent 30 years in education as a teacher and a school administrator. I found out my real calling wasn’t only teaching students. It was helping families make one of the biggest decisions of their lives with confidence. Five years and 34 transactions later at Boyes Group Realty, I still work the way I taught. I explain it first, and you decide. You’ll never sign something you don’t understand. I’m a husband, a dad and a grandpa, and family comes first for me. I’ll treat your family’s move the same way.</p>
       </div>
